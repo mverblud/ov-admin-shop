@@ -1,16 +1,16 @@
 <template>
   <h1 class="text-2xl font-semibold mb-4">Login</h1>
   <form @submit.prevent="onLogin">
-    <!-- Username Input -->
+    <!-- Email Input -->
     <div class="mb-4">
-      <label for="username" class="block text-gray-600">Username</label>
+      <label for="email" class="block text-gray-600">Email</label>
       <input
-        type="text"
-        id="username"
-        name="username"
+        type="email"
+        id="email"
+        name="email"
         class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-blue-500"
-        v-model="myForm.username"
-        ref="usernameInputRef"
+        v-model="myForm.email"
+        ref="emailInputRef"
         autocomplete="off"
       />
     </div>
@@ -63,41 +63,41 @@ import { useToast } from 'vue-toastification'
 
 const authStore = useAuthStore()
 const toast = useToast()
-const usernameInputRef = ref<HTMLInputElement | null>(null)
+const emailInputRef = ref<HTMLInputElement | null>(null)
 const passwordInputRef = ref<HTMLInputElement | null>(null)
 
 const myForm = reactive({
-  username: '',
+  email: '',
   password: '',
   rememberMe: false,
 })
 
 const onLogin = async () => {
-  if (myForm.username === '') {
-    return usernameInputRef.value?.focus() // Focus on the username input if empty
+  if (myForm.email === '') {
+    return emailInputRef.value?.focus() // Focus on the email input if empty
   }
   if (myForm.password === '') {
     return passwordInputRef.value?.focus() // Focus on the password input if empty
   }
 
   if (myForm.rememberMe) {
-    localStorage.setItem('username', myForm.username)
+    localStorage.setItem('email', myForm.email)
   } else {
-    localStorage.removeItem('username')
+    localStorage.removeItem('email')
   }
 
-  const success = await authStore.login(myForm.username, myForm.password)
+  const success = await authStore.login(myForm.email, myForm.password)
   if (success) {
     return
   }
 
-  toast.error('Invalid username or password')
+  toast.error('Invalid email or password')
 }
 
 watchEffect(() => {
-  const savedUsername = localStorage.getItem('username')
-  if (savedUsername) {
-    myForm.username = savedUsername
+  const savedEmail = localStorage.getItem('email')
+  if (savedEmail) {
+    myForm.email = savedEmail
     myForm.rememberMe = true
   }
 })

@@ -3,8 +3,10 @@
     class="rounded-xl bg-white p-3 shadow-lg hover:shadow-xl hover:transform hover:scale-105 duration-300"
   >
     <a href="#">
-      <div class="relative flex items-end overflow-hidden rounded-xl">
-        <img :src="imageSrc" :alt="product.code" class="h-[250px] object-cover" />
+      <div
+        class="relative flex h-[250px] items-center justify-center overflow-hidden rounded-xl bg-slate-50"
+      >
+        <img :src="imageSrc" :alt="product.code" class="h-full w-full object-contain" />
       </div>
 
       <div class="mt-1 p-2">
@@ -12,7 +14,9 @@
         <p class="mt-1 text-sm text-slate-400">{{ product.category.name }}</p>
 
         <div class="mt-3 flex items-end justify-between">
-          <p class="text-lg font-bold text-blue-500">${{ 0 }}</p>
+          <p class="text-lg font-bold text-blue-500">
+            ${{ product.supplier?.suggestedPrice ?? 0 }}
+          </p>
 
           <div
             class="flex items-center space-x-1.5 rounded-lg bg-blue-500 px-4 py-1.5 text-white duration-100 hover:bg-blue-600"
@@ -50,5 +54,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const imageSrc = computed(() => props.product.images?.[0]?.url ?? '')
+const imageSrc = computed(
+  () => props.product.images?.[0]?.url || props.product.supplier?.imageUrl || '',
+)
 </script>

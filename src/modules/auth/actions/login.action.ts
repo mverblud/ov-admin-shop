@@ -14,11 +14,11 @@ interface LoginSuccess {
 }
 
 export const loginAction = async (
-  username: string,
+  email: string,
   password: string,
 ): Promise<LoginSuccess | LoginError> => {
   try {
-    const { data } = await ovApi.post<AuthResponse>('/auth/login', { username, password })
+    const { data } = await ovApi.post<AuthResponse>('/auth/login', { email, password })
 
     return {
       success: true,

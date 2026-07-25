@@ -30,6 +30,8 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   const logout = () => {
+    localStorage.removeItem('token')
+
     user.value = undefined
     token.value = ''
     authStatus.value = AuthStatus.UNAUTHENTICATED

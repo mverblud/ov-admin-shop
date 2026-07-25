@@ -4,7 +4,6 @@ const ovApi = axios.create({
   baseURL: import.meta.env.VITE_OV_API_URL,
   headers: {
     'Content-Type': 'application/json',
-    Authorization: `Bearer ${import.meta.env.VITE_OV_API_TOKEN}`,
   },
 })
 

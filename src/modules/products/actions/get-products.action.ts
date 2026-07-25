@@ -1,10 +1,10 @@
-import { ovApiMs } from '@/api/ovApiMs'
+import { ovApi } from '@/api/ovApi'
 import type { ResponseProduct } from '@/modules/products/interfaces/product.interface'
 
 export const getProductsAction = async (page: number = 1, limit: number = 10) => {
   try {
-    const { data } = await ovApiMs.get<ResponseProduct>(
-      `/api/v1/products?page=${page}&limit=${limit}`,
+    const { data } = await ovApi.get<ResponseProduct>(
+      `/store/products/search?page=${page}&limit=${limit}`,
     )
     return data.products
   } catch (error) {

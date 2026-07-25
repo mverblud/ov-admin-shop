@@ -10,57 +10,70 @@ export interface Product {
   id: number
   code: string
   stock: number
-  active: boolean
-  createdAt: Date
-  updatedAt: Date
   category: Category
   productBrand: Category
-  images: Images[]
+  images: Image[]
   applications: Application[]
   crossReferences: CrossReference[]
+  supplier: Supplier
   description: null
   application: string
-  dimensions: object
-  weight: number
-  mountingType: string
-  position: string
-  deletedAt: null
-}
-
-export interface Images {
-  url: string
-  displayOrder: number
-  isPrimary: boolean
+  dimensions: Dimensions
 }
 
 export interface Application {
   id: number
   productId: number
-  modelId: number
-  manufacturerName: string
+  manufacturerId: number
   modelName: string
+  manufacturerName: string
   createdAt: Date
   updatedAt: Date
-  yearFrom: number
-  yearTo: number | null
-  side: null
-  notes: null
+  mountingType: string
+  position: string
+  side: string | null
+  yearOriginal: string
+  yearFrom: number | null
+  yearTo: null
+  ubication: null
+  description: string
 }
-
 export interface Category {
   id: number
   name: string
-  active: boolean
-  image: null | string
+  active?: boolean
+  image?: null | string
 }
-
 export interface CrossReference {
   id: number
-  productId: number
-  brandId: number
+  productId?: number
+  brandId?: number
   brandName: string
   code: string
-  createdAt: Date
-  updatedAt: Date
+  createdAt?: Date
+  updatedAt?: Date
   notes: null
+}
+export interface Dimensions {
+  abierto: number
+  cerrado: number
+  estructura: number | null
+  anclajeInferior: string
+  anclajeSuperior: string
+}
+
+export interface Image {
+  id?: number
+  productId?: number
+  url: string
+  displayOrder?: number
+  isPrimary?: boolean
+  createdAt?: Date
+  updatedAt?: Date
+}
+
+export interface Supplier {
+  suggestedPrice: number
+  imageUrl: string
+  stockSupplier: boolean
 }
