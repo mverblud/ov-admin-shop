@@ -8,7 +8,7 @@
         type="text"
         id="name"
         name="name"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-blue-500"
+        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
         autocomplete="off"
       />
     </div>
@@ -20,7 +20,7 @@
         type="text"
         id="username"
         name="username"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-blue-500"
+        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
         autocomplete="off"
       />
     </div>
@@ -31,24 +31,24 @@
         type="password"
         id="password"
         name="password"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-blue-500"
+        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
         autocomplete="off"
       />
     </div>
     <!-- Forgot Password Link -->
-    <div class="mb-6 text-blue-500">
+    <div class="mb-6 text-primary-600">
       <a href="#" class="hover:underline">Forgot Password?</a>
     </div>
     <!-- Login Button -->
     <button
       type="submit"
-      class="bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-md py-2 px-4 w-full"
+      class="bg-primary-500 hover:bg-primary-600 text-gray-900 font-semibold rounded-md py-2 px-4 w-full"
     >
       Login
     </button>
   </form>
   <!-- Sign up  Link -->
-  <div class="mt-6 text-blue-500 text-center">
+  <div class="mt-6 text-primary-600 text-center">
     <RouterLink :to="{ name: 'login' }" class="hover:underline">Login Here</RouterLink>
   </div>
 </template>

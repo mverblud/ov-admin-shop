@@ -14,12 +14,12 @@
         <p class="mt-1 text-sm text-slate-400">{{ product.category.name }}</p>
 
         <div class="mt-3 flex items-end justify-between">
-          <p class="text-lg font-bold text-blue-500">
+          <p class="text-lg font-bold text-primary-600">
             ${{ product.supplier?.suggestedPrice ?? 0 }}
           </p>
 
           <div
-            class="flex items-center space-x-1.5 rounded-lg bg-blue-500 px-4 py-1.5 text-white duration-100 hover:bg-blue-600"
+            class="flex items-center space-x-1.5 rounded-lg bg-primary-500 px-4 py-1.5 text-gray-900 duration-100 hover:bg-primary-600"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

@@ -1,105 +1,108 @@
 <template>
-  <!-- component -->
   <div class="bg-white px-5 py-2 rounded">
-    <h1 class="text-3xl">Productos</h1>
-    <div class="py-8 w-full">
-      <div class="shadow overflow-hidden rounded border-b border-gray-200">
-        <table class="min-w-full bg-white">
-          <thead class="bg-gray-800 text-white">
-            <tr>
-              <th class="w-10 text-left py-3 px-4 uppercase font-semibold text-sm">Imagen</th>
-              <th class="w-10 text-left py-3 px-4 uppercase font-semibold text-sm">Código</th>
-              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Categoria</th>
-              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Marca</th>
-              <th class="flex-1 text-left py-3 px-4 uppercase font-semibold text-sm">Aplicación</th>
-
-              <th class="w-28 text-left py-3 px-4 uppercase font-semibold text-sm">
-                Stock Proveedor
-              </th>
-              <th class="w-28 text-left py-3 px-4 uppercase font-semibold text-sm">Stock</th>
-              <th class="w-28 text-left py-3 px-4 uppercase font-semibold text-sm">Precio</th>
-            </tr>
-          </thead>
-          <tbody class="text-gray-700">
-            <tr
-              v-for="(product, index) in products"
-              :key="product.id"
-              :class="index % 2 === 0 ? 'bg-gray-100' : ''"
-            >
-              <td class="text-left py-3 px-4">
-                <img :src="imageSrc" :alt="product.code" class="h-10 object-cover" />
-              </td>
-              <td class="text-left py-3 px-4">{{ product.code }}</td>
-
-              <td class="text-left py-3 px-4">{{ product.category.name }}</td>
-              <td class="text-left py-3 px-4">{{ product.productBrand.name }}</td>
-              <td class="text-left py-3 px-4">
-                <RouterLink
-                  :to="`/admin/products/${product.id}`"
-                  class="text-blue-500 hover:underline"
-                >
-                  {{ product.application }}
-                </RouterLink>
-              </td>
-
-              <td class="text-left py-3 px-4">
-                <span class="bg-blue-200 text-blue-600 py-1 px-3 rounded-full text-xs">{{
-                  product.supplier.stockSupplier
-                }}</span>
-              </td>
-              <td class="text-left py-3 px-4">
-                <span class="bg-blue-200 text-blue-600 py-1 px-3 rounded-full text-xs">{{
-                  product.stock
-                }}</span>
-              </td>
-              <td class="text-left py-3 px-4">
-                <span class="bg-blue-200 text-blue-600 py-1 px-3 rounded-full text-xs">{{
-                  product.supplier.suggestedPrice
-                }}</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <ButtonPagination :page="page" :hasMoreData="!!products && products.length < 10" />
-    </div>
+    <h1 class="text-3xl">Producto: <small class="text-blue-500">nombre</small></h1>
+    <hr class="my-4" />
   </div>
+
+  <form class="grid grid-cols-1 sm:grid-cols-2 bg-white px-5 gap-5">
+    <div class="first-col">
+      <!-- Primera parte del formulario -->
+      <div class="mb-4">
+        <label for="title" class="form-label">Título</label>
+        <input type="text" id="title" class="form-control" />
+      </div>
+
+      <div class="mb-4">
+        <label for="slug" class="form-label">Slug</label>
+        <input type="text" id="slug" class="form-control" />
+      </div>
+
+      <div class="mb-4">
+        <label for="description" class="form-label">Descripción</label>
+        <textarea
+          id="description"
+          class="shadow h-32 appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-row gap-3">
+        <div class="mb-4">
+          <label for="price" class="form-label">Precio</label>
+          <input type="number" id="price" class="form-control" />
+        </div>
+
+        <div class="mb-4">
+          <label for="stock" class="form-label">Inventario</label>
+          <input type="number" id="stock" class="form-control" />
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="sizes" class="form-label">Posición</label>
+        <div class="flex">
+          <button
+            v-for="position in allPosition"
+            :key="position"
+            type="button"
+            class="bg-blue-100 p-2 rounded w-14 mr-2 flex-1"
+          >
+            {{ position }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segunda columna -->
+    <div class="first-col">
+      <label for="stock" class="form-label">Imágenes</label>
+      <!-- Row with scrollable horizontal -->
+      <div class="flex p-2 overflow-x-auto space-x-8 w-full h-[265px] bg-gray-200 rounded">
+        <div class="flex-shrink-0">
+          <img src="https://via.placeholder.com/250" alt="imagen" class="w-[250px] h-[250px]" />
+        </div>
+
+        <div class="flex-shrink-0">
+          <img src="https://via.placeholder.com/250" alt="imagen" class="w-[250px] h-[250px]" />
+        </div>
+      </div>
+      <!-- Upload image -->
+      <div class="col-span-2 my-2">
+        <label for="image" class="form-label">Subir imagen</label>
+
+        <input multiple type="file" id="image" class="form-control" />
+      </div>
+
+      <div class="mb-4">
+        <label for="stock" class="form-label">Género</label>
+        <select class="form-control">
+          <option value="">Seleccione</option>
+          <option value="kid">Niño</option>
+          <option value="women">Mujer</option>
+          <option value="men">Hombre</option>
+        </select>
+      </div>
+
+      <!-- Botón para guardar -->
+      <div class="my-4 text-right">
+        <button
+          type="submit"
+          class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </form>
 </template>
 
-<script lang="ts" setup>
-import ButtonPagination from '@/modules/common/components/ButtonPagination.vue'
-import { getProductsAction } from '@/modules/products/actions'
-import { useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, ref, watch, watchEffect } from 'vue'
-import { useRoute } from 'vue-router'
+<script src="./ProductView.ts" lang="ts"></script>
 
-const imageSrc = computed(() => products.value?.[0]?.images?.[0]?.url || '')
+<style scoped>
+.form-label {
+  @apply block text-gray-700 text-sm font-bold mb-2;
+}
 
-const route = useRoute()
-const page = ref(Number(route.query.page || 1))
-const queryClient = useQueryClient()
-
-const { data: products } = useQuery({
-  queryKey: ['products', { page: page }],
-  queryFn: () => getProductsAction(page.value),
-})
-
-watch(
-  () => route.query.page,
-  (newPage) => {
-    page.value = Number(newPage || 1)
-
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    })
-  },
-)
-
-watchEffect(() => {
-  queryClient.prefetchQuery({
-    queryKey: ['products', { page: page.value + 1 }],
-    queryFn: () => getProductsAction(page.value + 1),
-  })
-})
-</script>
+.form-control {
+  @apply shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none;
+}
+</style>

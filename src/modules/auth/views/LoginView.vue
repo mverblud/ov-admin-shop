@@ -8,7 +8,7 @@
         type="email"
         id="email"
         name="email"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-blue-500"
+        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
         v-model="myForm.email"
         ref="emailInputRef"
         autocomplete="off"
@@ -21,7 +21,7 @@
         type="password"
         id="password"
         name="password"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-blue-500"
+        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
         v-model="myForm.password"
         ref="passwordInputRef"
         autocomplete="off"
@@ -33,25 +33,25 @@
         type="checkbox"
         id="remember"
         name="remember"
-        class="text-blue-500"
+        class="text-primary-500"
         v-model="myForm.rememberMe"
       />
       <label for="remember" class="text-gray-600 ml-2">Remember Me</label>
     </div>
     <!-- Forgot Password Link -->
-    <div class="mb-6 text-blue-500">
+    <div class="mb-6 text-primary-600">
       <a href="#" class="hover:underline">Forgot Password?</a>
     </div>
     <!-- Login Button -->
     <button
       type="submit"
-      class="bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-md py-2 px-4 w-full"
+      class="bg-primary-500 hover:bg-primary-600 text-gray-900 font-semibold rounded-md py-2 px-4 w-full"
     >
       Login
     </button>
   </form>
   <!-- Sign up  Link -->
-  <div class="mt-6 text-blue-500 text-center">
+  <div class="mt-6 text-primary-600 text-center">
     <RouterLink :to="{ name: 'register' }" class="hover:underline">Sign up Here</RouterLink>
   </div>
 </template>

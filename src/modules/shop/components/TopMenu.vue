@@ -2,22 +2,7 @@
   <nav class="fixed top-0 left-0 z-20 w-full border-b border-gray-200 bg-white py-2.5 px-6 sm:px-4">
     <div class="container mx-auto flex max-w-6xl flex-wrap items-center justify-between">
       <a href="#" class="flex items-center">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="mr-3 h-6 text-blue-500 sm:h-9"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
-          />
-        </svg>
-
-        <span class="self-center whitespace-nowrap text-xl font-semibold">Termcode</span>
+        <img src="/logo.png" alt="OV Suspensión" class="h-9" />
       </a>
       <div class="mt-2 sm:mt-0 sm:flex md:order-2">
         <template v-if="!authStore.isAuthenticated">
@@ -25,14 +10,14 @@
           <RouterLink
             to="/auth/login"
             type="button"
-            class="rounde mr-3 hidden border border-blue-700 py-1.5 px-6 text-center text-sm font-medium text-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 md:inline-block rounded-lg"
+            class="rounde mr-3 hidden border border-primary-700 py-1.5 px-6 text-center text-sm font-medium text-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-300 md:inline-block rounded-lg"
           >
             Login
           </RouterLink>
           <RouterLink
             to="/auth/register"
             type="button"
-            class="rounde mr-3 hidden bg-blue-700 py-1.5 px-6 text-center text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 md:mr-0 md:inline-block rounded-lg"
+            class="rounde mr-3 hidden bg-primary-700 py-1.5 px-6 text-center text-sm font-medium text-gray-900 hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300 md:mr-0 md:inline-block rounded-lg"
           >
             Register
           </RouterLink>
@@ -44,14 +29,14 @@
             v-if="authStore.isAdmin"
             to="/admin"
             type="button"
-            class="mr-3 hidden border border-blue-700 py-1.5 px-6 text-center text-sm font-medium text-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 md:inline-block rounded-lg"
+            class="mr-3 hidden border border-primary-700 py-1.5 px-6 text-center text-sm font-medium text-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-300 md:inline-block rounded-lg"
           >
             Admin
           </RouterLink>
           <button
             @click="authStore.logout()"
             type="button"
-            class="mr-3 hidden bg-blue-700 py-1.5 px-6 text-center text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300 md:mr-0 md:inline-block rounded-lg"
+            class="mr-3 hidden bg-primary-700 py-1.5 px-6 text-center text-sm font-medium text-gray-900 hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300 md:mr-0 md:inline-block rounded-lg"
           >
             Cerrar sesión
           </button>
@@ -91,7 +76,7 @@
           <li>
             <a
               href="#"
-              class="block rounded bg-blue-700 py-2 pl-3 pr-4 text-white md:bg-transparent md:p-0 md:text-blue-700"
+              class="block rounded bg-primary-700 py-2 pl-3 pr-4 text-gray-900 md:bg-transparent md:p-0 md:text-primary-700"
               aria-current="page"
               >Home</a
             >
@@ -99,21 +84,21 @@
           <li>
             <a
               href="#"
-              class="block rounded py-2 pl-3 pr-4 text-gray-700 hover:bg-gray-100 md:p-0 md:hover:bg-transparent md:hover:text-blue-700"
+              class="block rounded py-2 pl-3 pr-4 text-gray-700 hover:bg-gray-100 md:p-0 md:hover:bg-transparent md:hover:text-primary-700"
               >About</a
             >
           </li>
           <li>
             <a
               href="#"
-              class="block rounded py-2 pl-3 pr-4 text-gray-700 hover:bg-gray-100 md:p-0 md:hover:bg-transparent md:hover:text-blue-700"
+              class="block rounded py-2 pl-3 pr-4 text-gray-700 hover:bg-gray-100 md:p-0 md:hover:bg-transparent md:hover:text-primary-700"
               >Services</a
             >
           </li>
           <li>
             <a
               href="#"
-              class="block rounded py-2 pl-3 pr-4 text-gray-700 hover:bg-gray-100 md:p-0 md:hover:bg-transparent md:hover:text-blue-700"
+              class="block rounded py-2 pl-3 pr-4 text-gray-700 hover:bg-gray-100 md:p-0 md:hover:bg-transparent md:hover:text-primary-700"
               >Contact</a
             >
           </li>
