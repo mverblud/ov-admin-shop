@@ -15,7 +15,11 @@ export interface Product {
   images: Image[]
   applications: Application[]
   crossReferences: CrossReference[]
-  supplier: Supplier
+  supplier?: Supplier
+  suppliers?: Supplier[]
+  active?: boolean
+  webEnabled?: boolean
+  ubication?: string | null
   description: null
   application: string
   dimensions: Dimensions

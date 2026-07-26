@@ -3,9 +3,7 @@ import type { Product } from '../interfaces/product.interface'
 
 export const getProductById = async (productId: string) => {
   try {
-    const { data } = await ovApi.get<Product>(
-      `/api/v1/products/${productId}`,
-    )
+    const { data } = await ovApi.get<Product>(`/products/${productId}`)
     return data
   } catch (error) {
     console.log(error)

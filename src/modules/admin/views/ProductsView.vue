@@ -44,7 +44,7 @@
 
               <td class="text-left py-3 px-4">
                 <span class="bg-primary-200 text-primary-600 py-1 px-3 rounded-full text-xs">{{
-                  product.supplier.stockSupplier
+                  product.suppliers?.[0]?.stockSupplier
                 }}</span>
               </td>
               <td class="text-left py-3 px-4">
@@ -54,7 +54,7 @@
               </td>
               <td class="text-left py-3 px-4">
                 <span class="bg-primary-200 text-primary-600 py-1 px-3 rounded-full text-xs">{{
-                  product.supplier.suggestedPrice
+                  product.suppliers?.[0]?.suggestedPrice
                 }}</span>
               </td>
             </tr>
@@ -68,7 +68,7 @@
 
 <script lang="ts" setup>
 import ButtonPagination from '@/modules/common/components/ButtonPagination.vue'
-import { getProductsAction } from '@/modules/products/actions'
+import { getProductsAdminAction } from '@/modules/products/actions'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, watchEffect } from 'vue'
 import { usePagination } from '@/modules/common/composables/usePagination'
@@ -79,14 +79,14 @@ const queryClient = useQueryClient()
 const { page } = usePagination()
 
 const { data: products } = useQuery({
-  queryKey: ['products', { page: page }],
-  queryFn: () => getProductsAction(page.value),
+  queryKey: ['admin-products', { page: page }],
+  queryFn: () => getProductsAdminAction(page.value),
 })
 
 watchEffect(() => {
   queryClient.prefetchQuery({
-    queryKey: ['products', { page: page.value + 1 }],
-    queryFn: () => getProductsAction(page.value + 1),
+    queryKey: ['admin-products', { page: page.value + 1 }],
+    queryFn: () => getProductsAdminAction(page.value + 1),
   })
 })
 </script>
