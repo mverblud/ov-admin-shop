@@ -22,6 +22,7 @@ export const adminRoutes: RouteRecordRaw = {
     {
       path: 'product/:id',
       name: 'admin-product',
+      props: true,
       component: () => import('@/modules/admin/views/ProductView.vue'),
     },
   ],
