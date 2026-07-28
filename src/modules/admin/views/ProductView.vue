@@ -4,50 +4,55 @@
     <hr class="my-4" />
   </div>
 
-  <form class="grid grid-cols-1 sm:grid-cols-2 bg-white px-5 gap-5">
+  <form @submit.prevent="onSubmit" class="grid grid-cols-1 sm:grid-cols-2 bg-white px-5 gap-5">
     <div class="first-col">
       <!-- Primera parte del formulario -->
       <div class="mb-4">
-        <label for="title" class="form-label">Título</label>
-        <input type="text" id="title" class="form-control" />
+        <label for="code" class="form-label">Código</label>
+        <CustomInput v-model="code" v-bind="codeAttrs" :error="errors.code" />
       </div>
 
       <div class="mb-4">
-        <label for="slug" class="form-label">Slug</label>
-        <input type="text" id="slug" class="form-control" />
+        <label for="category" class="form-label">Categoría</label>
+        <CustomInput
+          v-model="categoryName"
+          v-bind="categoryNameAttrs"
+          :error="errors['category.name']"
+        />
       </div>
 
       <div class="mb-4">
-        <label for="description" class="form-label">Descripción</label>
-        <textarea
-          id="description"
-          class="shadow h-32 appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-        ></textarea>
+        <label for="productBrand" class="form-label">Marca</label>
+        <CustomInput
+          v-model="productBrandName"
+          v-bind="productBrandNameAttrs"
+          :error="errors['productBrand.name']"
+        />
       </div>
+
+      <div class="mb-4">
+        <label for="application" class="form-label">Aplicación</label>
+        <CustomTextArea
+          v-model="application"
+          v-bind="applicationAttrs"
+          :error="errors.application"
+        />
+      </div>
+
+      <!-- <div class="mb-4">
+        <label for="price" class="form-label">Precio</label>
+        <CustomInput v-model.number="price" v-bind="priceAttrs" :error="errors.price" />
+      </div> -->
 
       <div class="flex flex-row gap-3">
         <div class="mb-4">
-          <label for="price" class="form-label">Precio</label>
-          <input type="number" id="price" class="form-control" />
+          <label for="stock" class="form-label">Stock</label>
+          <CustomInput v-model.number="stock" v-bind="stockAttrs" :error="errors.stock" />
         </div>
 
         <div class="mb-4">
-          <label for="stock" class="form-label">Inventario</label>
-          <input type="number" id="stock" class="form-control" />
-        </div>
-      </div>
-
-      <div class="mb-4">
-        <label for="sizes" class="form-label">Posición</label>
-        <div class="flex">
-          <button
-            v-for="position in allPosition"
-            :key="position"
-            type="button"
-            class="bg-blue-100 p-2 rounded w-14 mr-2 flex-1"
-          >
-            {{ position }}
-          </button>
+          <label for="ubication" class="form-label">Ubicación</label>
+          <CustomInput v-model="ubication" v-bind="ubicationAttrs" :error="errors.ubication" />
         </div>
       </div>
     </div>
@@ -57,12 +62,8 @@
       <label for="stock" class="form-label">Imágenes</label>
       <!-- Row with scrollable horizontal -->
       <div class="flex p-2 overflow-x-auto space-x-8 w-full h-[265px] bg-gray-200 rounded">
-        <div class="flex-shrink-0">
-          <img src="https://via.placeholder.com/250" alt="imagen" class="w-[250px] h-[250px]" />
-        </div>
-
-        <div class="flex-shrink-0">
-          <img src="https://via.placeholder.com/250" alt="imagen" class="w-[250px] h-[250px]" />
+        <div v-for="image in images" :key="image.key" class="flex-shrink-0">
+          <img :src="image.value.url" :alt="code" class="w-[250px] h-[250px] rounded" />
         </div>
       </div>
       <!-- Upload image -->
@@ -72,14 +73,24 @@
         <input multiple type="file" id="image" class="form-control" />
       </div>
 
-      <div class="mb-4">
-        <label for="stock" class="form-label">Género</label>
-        <select class="form-control">
-          <option value="">Seleccione</option>
-          <option value="kid">Niño</option>
-          <option value="women">Mujer</option>
-          <option value="men">Hombre</option>
-        </select>
+      <div class="mb-4 flex items-center gap-2">
+        <input id="active" type="checkbox" v-model="active" v-bind="activeAttrs" class="h-4 w-4" />
+        <label for="active" class="form-label !mb-0">Activo</label>
+        <span class="capitalize text-red-400" v-if="errors.active">{{ errors.active }}</span>
+      </div>
+
+      <div class="mb-4 flex items-center gap-2">
+        <input
+          id="webEnabled"
+          type="checkbox"
+          v-model="webEnabled"
+          v-bind="webEnabledAttrs"
+          class="h-4 w-4"
+        />
+        <label for="webEnabled" class="form-label !mb-0">Activo Tienda</label>
+        <span class="capitalize text-red-400" v-if="errors.webEnabled">{{
+          errors.webEnabled
+        }}</span>
       </div>
 
       <!-- Botón para guardar -->
@@ -93,6 +104,15 @@
       </div>
     </div>
   </form>
+
+  <div class="grid grid-cols-2 mt-2">
+    <div class="bg-blue-200 pt-2">
+      {{ values }}
+    </div>
+    <div class="bg-red-200 pt-2">
+      {{ errors }}
+    </div>
+  </div>
 </template>
 
 <script src="./ProductView.ts" lang="ts"></script>
@@ -100,9 +120,5 @@
 <style scoped>
 .form-label {
   @apply block text-gray-700 text-sm font-bold mb-2;
-}
-
-.form-control {
-  @apply shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none;
 }
 </style>
