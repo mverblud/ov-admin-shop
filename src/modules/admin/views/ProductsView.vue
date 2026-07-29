@@ -14,15 +14,10 @@
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Marca</th>
               <th class="flex-1 text-left py-3 px-4 uppercase font-semibold text-sm">Aplicación</th>
 
-              <th class="w-28 text-left py-3 px-4 uppercase font-semibold text-sm">
-                Stock Proveedor
-              </th>
               <th class="w-28 text-left py-3 px-4 uppercase font-semibold text-sm">Stock</th>
-              <th class="w-28 text-left py-3 px-4 uppercase font-semibold text-sm">Precio</th>
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Ubicación</th>
-              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Activo</th>
-              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Web</th>
-              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Dimensiones</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Habilitado</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Habilitado Web</th>
             </tr>
           </thead>
           <tbody class="text-gray-700">
@@ -50,29 +45,12 @@
 
               <td class="text-left py-3 px-4">
                 <span class="bg-primary-200 text-primary-600 py-1 px-3 rounded-full text-xs">{{
-                  product.suppliers?.[0]?.stockSupplier
-                }}</span>
-              </td>
-              <td class="text-left py-3 px-4">
-                <span class="bg-primary-200 text-primary-600 py-1 px-3 rounded-full text-xs">{{
                   product.stock
-                }}</span>
-              </td>
-              <td class="text-left py-3 px-4">
-                <span class="bg-primary-200 text-primary-600 py-1 px-3 rounded-full text-xs">{{
-                  product.suppliers?.[0]?.suggestedPrice
                 }}</span>
               </td>
               <td class="text-left py-3 px-4">{{ product.ubication }}</td>
               <td class="text-left py-3 px-4">{{ product.active ? 'Sí' : 'No' }}</td>
               <td class="text-left py-3 px-4">{{ product.webEnabled ? 'Sí' : 'No' }}</td>
-              <td class="text-left py-3 px-4">
-                Abierto: {{ product.dimensions?.abierto }} | Cerrado:
-                {{ product.dimensions?.cerrado }} | Estructura:
-                {{ product.dimensions?.estructura }} | Anclaje Inf.:
-                {{ product.dimensions?.anclajeInferior }} | Anclaje Sup.:
-                {{ product.dimensions?.anclajeSuperior }}
-              </td>
             </tr>
           </tbody>
         </table>

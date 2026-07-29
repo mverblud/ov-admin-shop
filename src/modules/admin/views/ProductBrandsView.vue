@@ -8,7 +8,6 @@
           <thead class="bg-gray-800 text-white">
             <tr>
               <th class="w-10 text-left py-3 px-4 uppercase font-semibold text-sm">ID</th>
-              <th class="w-10 text-left py-3 px-4 uppercase font-semibold text-sm">Imagen</th>
               <th class="flex-1 text-left py-3 px-4 uppercase font-semibold text-sm">Nombre</th>
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Prefijo</th>
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Activo</th>
@@ -21,13 +20,6 @@
               :class="index % 2 === 0 ? 'bg-gray-100' : ''"
             >
               <td class="text-left py-3 px-4">{{ productBrand.id }}</td>
-              <td class="text-left py-3 px-4">
-                <img
-                  :src="productBrand.image ?? ''"
-                  :alt="productBrand.name"
-                  class="h-10 object-cover"
-                />
-              </td>
               <td class="text-left py-3 px-4">
                 <RouterLink
                   :to="`/admin/product-brand/${productBrand.id}`"
