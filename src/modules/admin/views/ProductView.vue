@@ -14,20 +14,42 @@
 
       <div class="mb-4">
         <label for="category" class="form-label">Categoría</label>
-        <CustomInput
-          v-model="categoryName"
-          v-bind="categoryNameAttrs"
-          :error="errors['category.name']"
-        />
+        <select
+          id="category"
+          v-model.number="categoryId"
+          v-bind="categoryIdAttrs"
+          :class="['form-control', { 'border-red-500': errors['category.id'] }]"
+        >
+          <option :value="undefined" disabled>Seleccione una categoría</option>
+          <option v-for="category in categories" :key="category.id" :value="category.id">
+            {{ category.name }}
+          </option>
+        </select>
+        <span class="capitalize text-red-400" v-if="errors['category.id']">{{
+          errors['category.id']
+        }}</span>
       </div>
 
       <div class="mb-4">
         <label for="productBrand" class="form-label">Marca</label>
-        <CustomInput
-          v-model="productBrandName"
-          v-bind="productBrandNameAttrs"
-          :error="errors['productBrand.name']"
-        />
+        <select
+          id="productBrand"
+          v-model.number="productBrandId"
+          v-bind="productBrandIdAttrs"
+          :class="['form-control', { 'border-red-500': errors['productBrand.id'] }]"
+        >
+          <option :value="undefined" disabled>Seleccione una marca</option>
+          <option
+            v-for="productBrand in productBrands"
+            :key="productBrand.id"
+            :value="productBrand.id"
+          >
+            {{ productBrand.name }}
+          </option>
+        </select>
+        <span class="capitalize text-red-400" v-if="errors['productBrand.id']">{{
+          errors['productBrand.id']
+        }}</span>
       </div>
 
       <div class="mb-4">
@@ -45,15 +67,35 @@
       </div> -->
 
       <div class="flex flex-row gap-3">
-        <div class="mb-4">
+        <div class="mb-4 flex-1">
           <label for="stock" class="form-label">Stock</label>
           <CustomInput v-model.number="stock" v-bind="stockAttrs" :error="errors.stock" />
         </div>
 
-        <div class="mb-4">
+        <div class="mb-4 flex-1">
           <label for="ubication" class="form-label">Ubicación</label>
           <CustomInput v-model="ubication" v-bind="ubicationAttrs" :error="errors.ubication" />
         </div>
+      </div>
+
+      <div class="mb-4 flex items-center gap-2">
+        <input id="active" type="checkbox" v-model="active" v-bind="activeAttrs" class="h-4 w-4" />
+        <label for="active" class="form-label !mb-0">Habilitado</label>
+        <span class="capitalize text-red-400" v-if="errors.active">{{ errors.active }}</span>
+      </div>
+
+      <div class="mb-4 flex items-center gap-2">
+        <input
+          id="webEnabled"
+          type="checkbox"
+          v-model="webEnabled"
+          v-bind="webEnabledAttrs"
+          class="h-4 w-4"
+        />
+        <label for="webEnabled" class="form-label !mb-0">Habilitado Tienda Web</label>
+        <span class="capitalize text-red-400" v-if="errors.webEnabled">{{
+          errors.webEnabled
+        }}</span>
       </div>
     </div>
 
@@ -71,26 +113,6 @@
         <label for="image" class="form-label">Subir imagen</label>
 
         <input multiple type="file" id="image" class="form-control" />
-      </div>
-
-      <div class="mb-4 flex items-center gap-2">
-        <input id="active" type="checkbox" v-model="active" v-bind="activeAttrs" class="h-4 w-4" />
-        <label for="active" class="form-label !mb-0">Activo</label>
-        <span class="capitalize text-red-400" v-if="errors.active">{{ errors.active }}</span>
-      </div>
-
-      <div class="mb-4 flex items-center gap-2">
-        <input
-          id="webEnabled"
-          type="checkbox"
-          v-model="webEnabled"
-          v-bind="webEnabledAttrs"
-          class="h-4 w-4"
-        />
-        <label for="webEnabled" class="form-label !mb-0">Activo Tienda</label>
-        <span class="capitalize text-red-400" v-if="errors.webEnabled">{{
-          errors.webEnabled
-        }}</span>
       </div>
 
       <!-- Botón para guardar -->
@@ -120,5 +142,8 @@
 <style scoped>
 .form-label {
   @apply block text-gray-700 text-sm font-bold mb-2;
+}
+.form-control {
+  @apply shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none;
 }
 </style>

@@ -1,4 +1,6 @@
 import { getProductById } from "@/modules/products/actions/get-product-by-id.action";
+import { getCategoriesAction } from "@/modules/categories/actions";
+import { getProductBrandsAction } from "@/modules/product-brands/actions";
 import { useQuery } from "@tanstack/vue-query";
 import { defineComponent, watch, watchEffect } from "vue";
 import { useRouter } from "vue-router";
@@ -16,6 +18,12 @@ const validationSchema = yup.object({
   webEnabled: yup.boolean(),
   ubication: yup.string(),
   price: yup.number().min(0),
+  category: yup.object({
+    id: yup.number().required('La categoría es requerida'),
+  }),
+  productBrand: yup.object({
+    id: yup.number().required('La marca es requerida'),
+  }),
 });
 
 export default defineComponent({
@@ -39,7 +47,17 @@ export default defineComponent({
       retry: false,
     });
 
-    const { values, defineField, errors, handleSubmit, resetForm } = useForm({
+    const { data: categories } = useQuery({
+      queryKey: ['categories'],
+      queryFn: () => getCategoriesAction(),
+    });
+
+    const { data: productBrands } = useQuery({
+      queryKey: ['product-brands'],
+      queryFn: () => getProductBrandsAction(),
+    });
+
+    const { values, defineField, errors, handleSubmit, resetForm, meta } = useForm({
       validationSchema,
       initialValues: product.value
     });
@@ -51,8 +69,8 @@ export default defineComponent({
     const [application, applicationAttrs] = defineField('application');
     const [description, descriptionAttrs] = defineField('description');
     const [ubication, ubicationAttrs] = defineField('ubication');
-    const [categoryName, categoryNameAttrs] = defineField('category.name');
-    const [productBrandName, productBrandNameAttrs] = defineField('productBrand.name');
+    const [categoryId, categoryIdAttrs] = defineField('category.id');
+    const [productBrandId, productBrandIdAttrs] = defineField('productBrand.id');
     // const [price, priceAttrs] = defineField('price');
 
     const { fields: images } = useFieldArray<Image>('images')
@@ -83,6 +101,7 @@ export default defineComponent({
       // properties
       values,
       errors,
+      meta,
 
       product,
       code,
@@ -99,14 +118,16 @@ export default defineComponent({
       descriptionAttrs,
       ubication,
       ubicationAttrs,
-      categoryName,
-      categoryNameAttrs,
-      productBrandName,
-      productBrandNameAttrs,
+      categoryId,
+      categoryIdAttrs,
+      productBrandId,
+      productBrandIdAttrs,
       // price,
       // priceAttrs,
       images,
       // Getters
+      categories,
+      productBrands,
       allPosition: ['DELANTERO', 'TRASERO'],
 
       //actions
