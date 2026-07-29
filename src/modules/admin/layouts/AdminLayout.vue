@@ -174,6 +174,12 @@
         >
           <span class="leading-none">Productos</span>
         </RouterLink>
+        <RouterLink
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          to="/admin/categories"
+        >
+          <span class="leading-none">Categorías</span>
+        </RouterLink>
         <a
           class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
           href="#"
