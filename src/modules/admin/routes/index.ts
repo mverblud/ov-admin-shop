@@ -36,5 +36,16 @@ export const adminRoutes: RouteRecordRaw = {
       props: true,
       component: () => import('@/modules/admin/views/CategoryView.vue'),
     },
+    {
+      path: 'product-brands',
+      name: 'admin-product-brands',
+      component: () => import('@/modules/admin/views/ProductBrandsView.vue'),
+    },
+    {
+      path: 'product-brand/:id',
+      name: 'admin-product-brand',
+      props: true,
+      component: () => import('@/modules/admin/views/ProductBrandView.vue'),
+    },
   ],
 }
