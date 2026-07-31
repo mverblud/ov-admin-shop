@@ -20,9 +20,9 @@ export interface Product {
   active?: boolean
   webEnabled?: boolean
   ubication?: string | null
-  description: null
+  description?: string
   application: string
-  dimensions: Dimensions
+  dimensions?: object
 }
 
 export interface Application {
@@ -57,13 +57,6 @@ export interface CrossReference {
   createdAt?: Date
   updatedAt?: Date
   notes: null
-}
-export interface Dimensions {
-  abierto: number
-  cerrado: number
-  estructura: number | null
-  anclajeInferior: string
-  anclajeSuperior: string
 }
 
 export interface Image {

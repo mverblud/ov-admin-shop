@@ -1,14 +1,16 @@
 import { getProductById } from "@/modules/products/actions/get-product-by-id.action";
 import { getCategoriesAction } from "@/modules/categories/actions";
 import { getProductBrandsAction } from "@/modules/product-brands/actions";
-import { useQuery } from "@tanstack/vue-query";
-import { defineComponent, watch, watchEffect } from "vue";
+import { useMutation, useQuery } from "@tanstack/vue-query";
+import { defineComponent, ref, watch, watchEffect } from "vue";
 import { useRouter } from "vue-router";
 import { useFieldArray, useForm } from 'vee-validate';
 import * as yup from 'yup';
 import CustomInput from "@/modules/common/components/CustomInput.vue";
 import CustomTextArea from "@/modules/common/components/CustomTextArea.vue";
 import type { Image } from "@/modules/products/interfaces/product.interface";
+import { createUpdateProductAction } from "@/modules/products/actions";
+import { useToast } from "vue-toastification";
 
 const validationSchema = yup.object({
   code: yup.string().required('El código es requerido').min(3),
@@ -16,7 +18,7 @@ const validationSchema = yup.object({
   stock: yup.number().min(0, 'El stock no puede ser negativo'),
   active: yup.boolean(),
   webEnabled: yup.boolean(),
-  ubication: yup.string(),
+  ubication: yup.string().nullable(),
   price: yup.number().min(0),
   category: yup.object({
     id: yup.number().required('La categoría es requerida'),
@@ -40,11 +42,16 @@ export default defineComponent({
   setup(props) {
 
     const router = useRouter();
+    const toast = useToast();
 
-    const { data: product, isError, isLoading } = useQuery({
+    const { data: product, isError, isLoading, refetch } = useQuery({
       queryKey: ['products', props.id],
       queryFn: () => getProductById(props.id),
       retry: false,
+    });
+
+    const { mutate, isSuccess: isUpdateSuccess, data: updatedProduct, isPending } = useMutation({
+      mutationFn: createUpdateProductAction,
     });
 
     const { data: categories } = useQuery({
@@ -74,10 +81,24 @@ export default defineComponent({
     // const [price, priceAttrs] = defineField('price');
 
     const { fields: images } = useFieldArray<Image>('images')
+    const imageFiles = ref<File[]>([]);
 
     const onSubmit = handleSubmit((values) => {
-      console.log('Form submitted with values:', values);
+      mutate(values);
     });
+
+    const onFileChanged = (event: Event) => {
+      const fileInput = event.target as HTMLInputElement;
+      const fileList = fileInput.files;
+
+      if (!fileList) return;
+      if (fileList.length === 0) return;
+
+      for (const imageFile of fileList) {
+        imageFiles.value.push(imageFile);
+      }
+
+    };
 
     watchEffect(() => {
       if (isError.value && !isLoading.value) {
@@ -96,6 +117,25 @@ export default defineComponent({
       deep: true,
       immediate: true
     });
+
+    watch(isUpdateSuccess, (value) => {
+      if (!value) return
+
+      toast.success('Producto actualizado correctamente');
+      router.replace(`/admin/product/${updatedProduct.value!.id}`);
+
+      resetForm({
+        values: updatedProduct.value
+      });
+
+    });
+
+    watch(
+      () => props.id,
+      () => {
+        refetch();
+      }
+    );
 
     return {
       // properties
@@ -125,13 +165,20 @@ export default defineComponent({
       // price,
       // priceAttrs,
       images,
+      imageFiles,
       // Getters
       categories,
       productBrands,
       allPosition: ['DELANTERO', 'TRASERO'],
 
+      isPending,
+
       //actions
-      onSubmit
+      onSubmit,
+      onFileChanged,
+      temporalImageUrl: (imageFile: File) => {
+        return URL.createObjectURL(imageFile);
+      }
     }
 
   },

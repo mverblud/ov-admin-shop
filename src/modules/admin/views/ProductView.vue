@@ -1,6 +1,8 @@
 <template>
   <div class="bg-white px-5 py-2 rounded">
-    <h1 class="text-3xl">Producto: <small class="text-blue-500">nombre</small></h1>
+    <h1 class="text-3xl">
+      Producto: <small class="text-blue-500">{{ code }}</small>
+    </h1>
     <hr class="my-4" />
   </div>
 
@@ -107,39 +109,42 @@
         <div v-for="image in images" :key="image.key" class="flex-shrink-0">
           <img :src="image.value.url" :alt="code" class="w-[250px] h-[250px] rounded" />
         </div>
+
+        <div v-for="imageFile in imageFiles" :key="imageFile.name" class="flex-shrink-0">
+          <img :src="temporalImageUrl(imageFile)" :alt="code" class="w-[250px] h-[250px] rounded" />
+        </div>
       </div>
       <!-- Upload image -->
       <div class="col-span-2 my-2">
         <label for="image" class="form-label">Subir imagen</label>
 
-        <input multiple type="file" id="image" class="form-control" />
+        <input
+          multiple
+          type="file"
+          id="image"
+          class="form-control"
+          accept="image/*"
+          @change="onFileChanged"
+        />
       </div>
 
       <!-- Botón para guardar -->
       <div class="my-4 text-right">
         <button
+          :disabled="isPending"
           type="submit"
-          class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+          class="disabled:bg-gray-200 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
         >
           Guardar
         </button>
       </div>
     </div>
   </form>
-
-  <div class="grid grid-cols-2 mt-2">
-    <div class="bg-blue-200 pt-2">
-      {{ values }}
-    </div>
-    <div class="bg-red-200 pt-2">
-      {{ errors }}
-    </div>
-  </div>
 </template>
 
 <script src="./ProductView.ts" lang="ts"></script>
 
-<style scoped>
+<style scoped lang="postcss">
 .form-label {
   @apply block text-gray-700 text-sm font-bold mb-2;
 }
