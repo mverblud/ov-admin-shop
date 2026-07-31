@@ -40,7 +40,7 @@ export const getProductsAction = async (page = 1, limit = 10) => { ... }
 const { data } = useQuery({ queryKey: ['products', { page: 1 }], queryFn: getProductsAction })
 ```
 
-The axios instance (`src/api/ovApi.ts`) reads `VITE_OV_API_URL` and `VITE_OV_API_TOKEN` from env.
+The axios instance (`src/api/ovApi.ts`) reads `VITE_OV_API_URL` from env; the bearer token is read per-request from `localStorage` (set on login), not from an env var.
 
 ### Path alias
 
@@ -54,8 +54,9 @@ Two-stage: oxlint runs first (fast, correctness rules), then ESLint (vue + types
 
 Copy `.env` and set:
 - `VITE_OV_API_URL` — backend base URL (default `http://127.0.0.1:3005`)
-- `VITE_OV_API_TOKEN` — JWT bearer token for API auth
 - `VITE_STAGE` — `DEV` | `PROD`
+
+`.env.production` holds the production API URL used by the GitHub Pages deploy workflow (`.github/workflows/deploy.yml`).
 
 ### Duplicate action file
 
