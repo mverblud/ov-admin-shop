@@ -1,14 +1,14 @@
 <template>
-  <h1 class="text-2xl font-semibold mb-4">Login</h1>
+  <h1 class="text-2xl font-semibold mb-4 text-white">Iniciar sesión</h1>
   <form @submit.prevent="onLogin">
     <!-- Email Input -->
     <div class="mb-4">
-      <label for="email" class="block text-gray-600">Email</label>
+      <label for="email" class="block text-ink-200">Correo electrónico</label>
       <input
         type="email"
         id="email"
         name="email"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
+        class="form-control"
         v-model="myForm.email"
         ref="emailInputRef"
         autocomplete="off"
@@ -16,12 +16,12 @@
     </div>
     <!-- Password Input -->
     <div class="mb-4">
-      <label for="password" class="block text-gray-600">Password</label>
+      <label for="password" class="block text-ink-200">Contraseña</label>
       <input
         type="password"
         id="password"
         name="password"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
+        class="form-control"
         v-model="myForm.password"
         ref="passwordInputRef"
         autocomplete="off"
@@ -36,23 +36,23 @@
         class="text-primary-500"
         v-model="myForm.rememberMe"
       />
-      <label for="remember" class="text-gray-600 ml-2">Remember Me</label>
+      <label for="remember" class="text-ink-200 ml-2">Recordarme</label>
     </div>
     <!-- Forgot Password Link -->
-    <div class="mb-6 text-primary-600">
-      <a href="#" class="hover:underline">Forgot Password?</a>
+    <div class="mb-6 text-primary-400">
+      <a href="#" class="hover:underline">¿Olvidaste tu contraseña?</a>
     </div>
     <!-- Login Button -->
     <button
       type="submit"
-      class="bg-primary-500 hover:bg-primary-600 text-gray-900 font-semibold rounded-md py-2 px-4 w-full"
+      class="bg-primary-500 hover:bg-primary-400 text-black font-semibold rounded-md py-2 px-4 w-full"
     >
-      Login
+      Iniciar sesión
     </button>
   </form>
   <!-- Sign up  Link -->
-  <div class="mt-6 text-primary-600 text-center">
-    <RouterLink :to="{ name: 'register' }" class="hover:underline">Sign up Here</RouterLink>
+  <div class="mt-6 text-primary-400 text-center">
+    <RouterLink :to="{ name: 'register' }" class="hover:underline">Registrate aquí</RouterLink>
   </div>
 </template>
 
@@ -91,7 +91,7 @@ const onLogin = async () => {
     return
   }
 
-  toast.error('Invalid email or password')
+  toast.error('Correo electrónico o contraseña inválidos')
 }
 
 watchEffect(() => {

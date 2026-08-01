@@ -1,9 +1,9 @@
 <template>
   <!-- component -->
-  <div class="flex w-screen h-screen text-gray-700">
+  <div class="flex w-screen h-screen bg-ink-950 text-ink-100">
     <!-- Component Start -->
-    <div class="flex flex-col items-center w-16 pb-4 overflow-auto border-r border-gray-300">
-      <a class="flex items-center justify-center flex-shrink-0 w-full h-16 bg-gray-300" href="#">
+    <div class="flex flex-col items-center w-16 pb-4 overflow-auto border-r border-ink-700">
+      <a class="flex items-center justify-center flex-shrink-0 w-full h-16 bg-ink-700" href="#">
         <svg
           class="w-8 h-8"
           xmlns="http://www.w3.org/2000/svg"
@@ -20,7 +20,7 @@
         </svg>
       </a>
       <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-gray-300"
+        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
         href="#"
       >
         <svg
@@ -39,7 +39,7 @@
         </svg>
       </a>
       <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-gray-300"
+        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
         href="#"
       >
         <svg
@@ -58,7 +58,7 @@
         </svg>
       </a>
       <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-gray-300"
+        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
         href="#"
       >
         <svg
@@ -77,7 +77,7 @@
         </svg>
       </a>
       <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-gray-300"
+        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
         href="#"
       >
         <svg
@@ -96,7 +96,7 @@
         </svg>
       </a>
       <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-gray-300"
+        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
         href="#"
       >
         <svg
@@ -115,7 +115,7 @@
         </svg>
       </a>
       <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 mt-auto rounded hover:bg-gray-300"
+        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 mt-auto rounded hover:bg-ink-700"
         href="#"
       >
         <svg
@@ -134,12 +134,12 @@
         </svg>
       </a>
     </div>
-    <div class="flex flex-col w-56 border-r border-gray-300">
+    <div class="flex flex-col w-56 border-r border-ink-700">
       <button class="relative text-sm focus:outline-none group">
         <div
-          class="flex items-center justify-between w-full h-16 px-4 border-b border-gray-300 hover:bg-gray-300"
+          class="flex items-center justify-between w-full h-16 px-4 border-b border-ink-700 hover:bg-ink-700"
         >
-          <span class="font-medium"> Dropdown </span>
+          <span class="font-medium"> Menú desplegable </span>
           <svg
             class="w-4 h-4"
             xmlns="http://www.w3.org/2000/svg"
@@ -154,64 +154,64 @@
           </svg>
         </div>
         <div
-          class="absolute z-10 flex-col items-start hidden w-full pb-1 bg-white shadow-lg group-focus:flex"
+          class="absolute z-10 flex-col items-start hidden w-full pb-1 bg-ink-800 shadow-lg group-focus:flex"
         >
-          <a class="w-full px-4 py-2 text-left hover:bg-gray-300" href="#">Menu Item 1</a>
-          <a class="w-full px-4 py-2 text-left hover:bg-gray-300" href="#">Menu Item 1</a>
-          <a class="w-full px-4 py-2 text-left hover:bg-gray-300" href="#">Menu Item 1</a>
+          <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 1</a>
+          <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 2</a>
+          <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 3</a>
         </div>
       </button>
       <div class="flex flex-col flex-grow p-4 overflow-auto">
         <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
           to="/admin"
         >
-          <span class="leading-none">Dashboard</span>
+          <span class="leading-none">Panel</span>
         </RouterLink>
         <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
           to="/admin/products"
         >
           <span class="leading-none">Productos</span>
         </RouterLink>
         <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
           to="/admin/categories"
         >
           <span class="leading-none">Categorías</span>
         </RouterLink>
         <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
           to="/admin/product-brands"
         >
           <span class="leading-none">Marcas</span>
         </RouterLink>
         <a
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
           href="#"
         >
-          <span class="leading-none">Item 3</span>
+          <span class="leading-none">Ítem 3</span>
         </a>
         <a
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
           href="#"
         >
-          <span class="leading-none">Item 4</span>
+          <span class="leading-none">Ítem 4</span>
         </a>
         <a
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
           href="#"
         >
-          <span class="leading-none">Item 5</span>
+          <span class="leading-none">Ítem 5</span>
         </a>
         <a
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
           href="#"
         >
-          <span class="leading-none">Item 6</span>
+          <span class="leading-none">Ítem 6</span>
         </a>
         <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-3 mt-auto text-sm font-medium bg-yellow-500 rounded hover:bg-yellow-700 text-white"
+          class="flex items-center flex-shrink-0 h-10 px-3 mt-auto text-sm font-medium bg-primary-500 rounded hover:bg-primary-400 text-black"
           to="/admin/product/create"
         >
           <svg
@@ -233,20 +233,20 @@
       </div>
     </div>
     <div class="flex flex-col flex-grow">
-      <div class="flex items-center flex-shrink-0 h-16 px-8 border-b border-gray-300">
+      <div class="flex items-center flex-shrink-0 h-16 px-8 border-b border-ink-700">
         <h1 class="text-lg font-medium">{{ username }}</h1>
         <button
-          class="flex items-center justify-center h-10 px-4 ml-auto text-sm font-medium rounded hover:bg-gray-300"
+          class="flex items-center justify-center h-10 px-4 ml-auto text-sm font-medium rounded hover:bg-ink-700"
         >
-          Action 1
+          Acción 1
         </button>
         <button
-          class="flex items-center justify-center h-10 px-4 ml-2 text-sm font-medium bg-gray-200 rounded hover:bg-gray-300"
+          class="flex items-center justify-center h-10 px-4 ml-2 text-sm font-medium bg-ink-800 rounded hover:bg-ink-700"
         >
-          Action 2
+          Acción 2
         </button>
         <button class="relative ml-2 text-sm focus:outline-none group">
-          <div class="flex items-center justify-between w-10 h-10 rounded hover:bg-gray-300">
+          <div class="flex items-center justify-between w-10 h-10 rounded hover:bg-ink-700">
             <svg
               class="w-5 h-5 mx-auto"
               xmlns="http://www.w3.org/2000/svg"
@@ -263,15 +263,15 @@
             </svg>
           </div>
           <div
-            class="absolute right-0 flex-col items-start hidden w-40 pb-1 bg-white border border-gray-300 shadow-lg group-focus:flex"
+            class="absolute right-0 flex-col items-start hidden w-40 pb-1 bg-ink-800 border border-ink-700 shadow-lg group-focus:flex"
           >
-            <a class="w-full px-4 py-2 text-left hover:bg-gray-300" href="#">Menu Item 1</a>
-            <a class="w-full px-4 py-2 text-left hover:bg-gray-300" href="#">Menu Item 1</a>
-            <a class="w-full px-4 py-2 text-left hover:bg-gray-300" href="#">Menu Item 1</a>
+            <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 1</a>
+            <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 2</a>
+            <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 3</a>
           </div>
         </button>
       </div>
-      <div class="flex-grow p-6 overflow-auto bg-gray-200">
+      <div class="flex-grow p-6 overflow-auto bg-ink-950">
         <RouterView />
       </div>
     </div>
@@ -279,7 +279,7 @@
   </div>
 
   <a
-    class="fixed flex items-center justify-center h-8 pr-2 pl-1 bg-primary-600 rounded-full bottom-0 right-0 mr-4 mb-4 shadow-lg text-gray-900 hover:bg-primary-600"
+    class="fixed flex items-center justify-center h-8 pr-2 pl-1 bg-primary-600 rounded-full bottom-0 right-0 mr-4 mb-4 shadow-lg text-black hover:bg-primary-500"
     href="https://twitter.com/lofiui"
     target="_top"
   >

@@ -1,16 +1,14 @@
 <template>
   <article
-    class="rounded-xl bg-white p-3 shadow-lg hover:shadow-xl hover:transform hover:scale-105 duration-300"
+    class="overflow-hidden rounded-xl bg-ink-800 shadow-lg ring-1 ring-ink-700 duration-300 hover:-translate-y-1 hover:shadow-xl"
   >
-    <a href="#">
-      <div
-        class="relative flex h-[250px] items-center justify-center overflow-hidden rounded-xl bg-slate-50"
-      >
-        <img :src="imageSrc" :alt="productBrand.name" class="h-full w-full object-contain" />
+    <a href="#" class="block">
+      <div class="flex h-[210px] items-center justify-center bg-white">
+        <img :src="imageSrc" :alt="productBrand.name" class="h-full w-full object-contain p-4" />
       </div>
 
-      <div class="mt-1 p-2">
-        <h2 class="text-slate-700">{{ productBrand.name }}</h2>
+      <div class="p-4">
+        <h2 class="text-white">{{ productBrand.name }}</h2>
       </div>
     </a>
   </article>

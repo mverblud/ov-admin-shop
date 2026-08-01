@@ -1,18 +1,18 @@
 <template>
-  <footer class="py-6 bg-gray-200 text-gray-900">
+  <footer class="py-6 bg-ink-900 text-ink-200">
     <div
-      class="container px-6 mx-auto space-y-6 divide-y divide-gray-400 md:space-y-12 divide-opacity-50"
+      class="container px-6 mx-auto space-y-6 divide-y divide-ink-700 md:space-y-12 divide-opacity-50"
     >
       <div class="grid justify-center lg:justify-between">
         <div
           class="flex flex-col self-center text-sm text-center md:block lg:col-start-1 md:space-x-6"
         >
-          <span>Copyright © {{ new Date().getFullYear() }} by verblud team </span>
+          <span>Copyright © {{ new Date().getFullYear() }} por el equipo verblud </span>
           <a rel="noopener noreferrer" href="#">
-            <span>Privacy policy</span>
+            <span>Política de privacidad</span>
           </a>
           <a rel="noopener noreferrer" href="#">
-            <span>Terms of service</span>
+            <span>Términos de servicio</span>
           </a>
         </div>
         <div class="flex justify-center pt-4 space-x-4 lg:pt-0 lg:col-end-13">
@@ -21,7 +21,7 @@
             target="_blank"
             href="https://www.facebook.com/ovsuspension/"
             title="Facebook"
-            class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-500 hover:bg-primary-600 duration-150 text-gray-900"
+            class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-500 hover:bg-primary-400 duration-150 text-black"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -39,7 +39,7 @@
             target="_blank"
             href="https://www.instagram.com/ovsuspension/"
             title="Instagram"
-            class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-500 hover:bg-primary-600 duration-150 text-gray-900"
+            class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-500 hover:bg-primary-400 duration-150 text-black"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -57,7 +57,7 @@
             target="_blank"
             href="https://api.whatsapp.com/send/?phone=5493517687201&text=Hola+OV+Suspension%2C+me+gustar%C3%ADa+consultar+sobre+un+repuesto.&type=phone_number&app_absent=0"
             title="WhatsApp"
-            class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-500 hover:bg-primary-600 duration-150 text-gray-900"
+            class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-500 hover:bg-primary-400 duration-150 text-black"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -78,7 +78,7 @@
             target="_blank"
             href="https://www.google.com/maps/place/OV+Suspension/@-31.4042228,-64.1889777,19z/data=!3m1!4b1!4m6!3m5!1s0x9432987b6291086d:0xfdb6a151af00e8dc!8m2!3d-31.4042228!4d-64.1889777!16s%2Fg%2F11bymxpz7f?entry=ttu&g_ep=EgoyMDI2MDcyMi4wIKXMDSoASAFQAw%3D%3D"
             title="Ubicación"
-            class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-500 hover:bg-primary-600 duration-150 text-gray-900"
+            class="flex items-center justify-center w-10 h-10 rounded-full bg-primary-500 hover:bg-primary-400 duration-150 text-black"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

@@ -1,11 +1,13 @@
 <template>
-  <!-- Top Menu -->
-  <TopMenu />
+  <div class="min-h-screen bg-ink-950">
+    <!-- Top Menu -->
+    <TopMenu />
 
-  <router-view />
+    <router-view />
 
-  <!-- Footer -->
-  <CustomFooter />
+    <!-- Footer -->
+    <CustomFooter />
+  </div>
 </template>
 
 <script setup lang="ts">

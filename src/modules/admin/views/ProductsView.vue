@@ -1,11 +1,11 @@
 <template>
   <!-- component -->
-  <div class="bg-white px-5 py-2 rounded">
-    <h1 class="text-3xl">Productos</h1>
+  <div class="bg-ink-800 px-5 py-2 rounded text-ink-100">
+    <h1 class="text-3xl text-white">Productos</h1>
     <div class="py-8 w-full">
-      <div class="shadow overflow-hidden rounded border-b border-gray-200">
-        <table class="min-w-full bg-white">
-          <thead class="bg-gray-800 text-white">
+      <div class="shadow overflow-hidden rounded border-b border-ink-700">
+        <table class="min-w-full bg-ink-800">
+          <thead class="bg-ink-700 text-white">
             <tr>
               <th class="w-10 text-left py-3 px-4 uppercase font-semibold text-sm">ID</th>
               <th class="w-10 text-left py-3 px-4 uppercase font-semibold text-sm">Imagen</th>
@@ -20,20 +20,24 @@
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Habilitado Web</th>
             </tr>
           </thead>
-          <tbody class="text-gray-700">
+          <tbody class="text-ink-200">
             <tr
               v-for="(product, index) in products"
               :key="product.id"
-              :class="index % 2 === 0 ? 'bg-gray-100' : ''"
+              :class="index % 2 === 0 ? 'bg-ink-900' : ''"
             >
               <td class="text-left py-3 px-4">{{ product.id }}</td>
               <td class="text-left py-3 px-4">
-                <img :src="imageSrc" :alt="product.code" class="h-10 object-cover" />
+                <img
+                  :src="product.images?.[0]?.url"
+                  :alt="product.code"
+                  class="h-10 object-cover"
+                />
               </td>
               <td class="text-left py-3 px-4">
                 <RouterLink
                   :to="`/admin/product/${product.id}`"
-                  class="text-primary-600 hover:underline"
+                  class="text-primary-400 hover:underline"
                 >
                   {{ product.code }}
                 </RouterLink>
@@ -44,7 +48,7 @@
               <td class="text-left py-3 px-4">{{ product.application }}</td>
 
               <td class="text-left py-3 px-4">
-                <span class="bg-primary-200 text-primary-600 py-1 px-3 rounded-full text-xs">{{
+                <span class="bg-primary-500/20 text-primary-400 py-1 px-3 rounded-full text-xs">{{
                   product.stock
                 }}</span>
               </td>
@@ -64,10 +68,8 @@
 import ButtonPagination from '@/modules/common/components/ButtonPagination.vue'
 import { getProductsAdminAction } from '@/modules/products/actions'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, watchEffect } from 'vue'
+import { watchEffect } from 'vue'
 import { usePagination } from '@/modules/common/composables/usePagination'
-
-const imageSrc = computed(() => products.value?.[0]?.images?.[0]?.url || '')
 
 const queryClient = useQueryClient()
 const { page } = usePagination()
