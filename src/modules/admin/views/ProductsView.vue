@@ -97,16 +97,16 @@
 
     <div class="py-8 w-full">
       <div class="shadow overflow-x-auto rounded border-b border-ink-700">
-        <table class="w-full table-fixed bg-ink-800 md:table-auto md:min-w-[640px]">
+        <table class="w-full table-fixed min-w-[340px] bg-ink-800 sm:min-w-[480px] md:table-auto md:min-w-[860px]">
           <thead class="bg-ink-700 text-white">
             <tr>
               <th class="hidden w-10 text-left py-3 px-4 uppercase font-semibold text-sm md:table-cell">
                 ID
               </th>
-              <th class="w-14 py-3 pl-4 pr-1 text-left uppercase font-semibold text-sm md:w-10 md:px-4">
+              <th class="w-14 py-3 px-2 text-left uppercase font-semibold text-sm md:w-10 md:px-4">
                 <span class="hidden md:inline">Imagen</span>
               </th>
-              <th class="w-24 py-3 pl-1 pr-4 text-left uppercase font-semibold text-sm md:w-auto md:px-4">
+              <th class="w-24 whitespace-nowrap py-3 pl-1 pr-4 text-left uppercase font-semibold text-sm md:w-auto md:px-4">
                 Código
               </th>
               <th class="hidden text-left py-3 px-4 uppercase font-semibold text-sm md:table-cell">
@@ -123,11 +123,11 @@
               <th class="hidden text-left py-3 px-4 uppercase font-semibold text-sm md:table-cell">
                 Ubicación
               </th>
-              <th class="w-16 text-left py-3 px-4 uppercase font-semibold text-sm md:w-auto">
+              <th class="hidden w-16 whitespace-nowrap text-left py-3 px-4 uppercase font-semibold text-sm sm:table-cell md:w-auto">
                 <span class="md:hidden">Hab.</span>
                 <span class="hidden md:inline">Habilitado</span>
               </th>
-              <th class="w-16 text-left py-3 px-4 uppercase font-semibold text-sm md:w-auto">
+              <th class="hidden w-16 whitespace-nowrap text-left py-3 px-4 uppercase font-semibold text-sm sm:table-cell md:w-auto">
                 <span class="md:hidden">Web</span>
                 <span class="hidden md:inline">Habilitado Web</span>
               </th>
@@ -140,14 +140,14 @@
               :class="index % 2 === 0 ? 'bg-ink-900' : ''"
             >
               <td class="hidden text-left py-3 px-4 md:table-cell">{{ product.id }}</td>
-              <td class="text-left py-3 px-4">
+              <td class="text-left py-3 px-2 md:px-4">
                 <img
                   :src="product.images?.[0]?.url"
                   :alt="product.code"
                   class="h-10 w-10 rounded object-cover"
                 />
               </td>
-              <td class="text-left py-3 px-4">
+              <td class="whitespace-nowrap text-left py-3 px-4">
                 <RouterLink
                   :to="`/admin/product/${product.id}`"
                   class="text-primary-400 hover:underline"
@@ -171,7 +171,7 @@
                 }}</span>
               </td>
               <td class="hidden text-left py-3 px-4 md:table-cell">{{ product.ubication }}</td>
-              <td class="text-left py-3 px-4">
+              <td class="hidden whitespace-nowrap text-left py-3 px-4 sm:table-cell">
                 <span
                   class="rounded-full py-1 px-3 text-xs"
                   :class="product.active ? 'bg-accent-500/20 text-accent-400' : 'bg-ink-700 text-ink-400'"
@@ -179,7 +179,7 @@
                   {{ product.active ? 'Sí' : 'No' }}
                 </span>
               </td>
-              <td class="text-left py-3 px-4">
+              <td class="hidden whitespace-nowrap text-left py-3 px-4 sm:table-cell">
                 <span
                   class="rounded-full py-1 px-3 text-xs"
                   :class="product.webEnabled ? 'bg-accent-500/20 text-accent-400' : 'bg-ink-700 text-ink-400'"
