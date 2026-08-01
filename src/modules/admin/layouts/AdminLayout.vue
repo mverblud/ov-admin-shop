@@ -1,254 +1,117 @@
 <template>
-  <!-- component -->
-  <div class="flex w-screen h-screen bg-ink-950 text-ink-100">
-    <!-- Component Start -->
-    <div class="flex flex-col items-center w-16 pb-4 overflow-auto border-r border-ink-700">
-      <a class="flex items-center justify-center flex-shrink-0 w-full h-16 bg-ink-700" href="#">
-        <svg
-          class="w-8 h-8"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-          />
-        </svg>
-      </a>
-      <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
-        href="#"
+  <div class="flex h-screen w-screen overflow-hidden bg-ink-950 text-ink-100">
+    <!-- Mobile topbar -->
+    <div
+      class="fixed inset-x-0 top-0 z-20 flex h-14 flex-shrink-0 items-center border-b border-ink-700 bg-ink-900 px-4 md:hidden"
+    >
+      <button
+        class="flex h-9 w-9 items-center justify-center rounded-lg text-ink-300 hover:bg-ink-800 hover:text-ink-100"
+        aria-label="Abrir menú"
+        @click="mobileOpen = true"
       >
-        <svg
-          class="w-5 h-5"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-          />
+        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
-      </a>
-      <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
-        href="#"
-      >
-        <svg
-          class="w-5 h-5"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-          />
-        </svg>
-      </a>
-      <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
-        href="#"
-      >
-        <svg
-          class="w-5 h-5"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
-          />
-        </svg>
-      </a>
-      <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
-        href="#"
-      >
-        <svg
-          class="w-5 h-5"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-          />
-        </svg>
-      </a>
-      <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 rounded hover:bg-ink-700"
-        href="#"
-      >
-        <svg
-          class="w-5 h-5"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
-          />
-        </svg>
-      </a>
-      <a
-        class="flex items-center justify-center flex-shrink-0 w-10 h-10 mt-4 mt-auto rounded hover:bg-ink-700"
-        href="#"
-      >
-        <svg
-          class="w-5 h-5"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
-      </a>
-    </div>
-    <div class="flex flex-col w-56 border-r border-ink-700">
-      <button class="relative text-sm focus:outline-none group">
-        <div
-          class="flex items-center justify-between w-full h-16 px-4 border-b border-ink-700 hover:bg-ink-700"
-        >
-          <span class="font-medium"> Menú desplegable </span>
-          <svg
-            class="w-4 h-4"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-              clip-rule="evenodd"
-            />
-          </svg>
-        </div>
-        <div
-          class="absolute z-10 flex-col items-start hidden w-full pb-1 bg-ink-800 shadow-lg group-focus:flex"
-        >
-          <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 1</a>
-          <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 2</a>
-          <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 3</a>
-        </div>
       </button>
-      <div class="flex flex-col flex-grow p-4 overflow-auto">
-        <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
-          to="/admin"
-        >
-          <span class="leading-none">Panel</span>
-        </RouterLink>
-        <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
-          to="/admin/products"
-        >
-          <span class="leading-none">Productos</span>
-        </RouterLink>
-        <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
-          to="/admin/categories"
-        >
-          <span class="leading-none">Categorías</span>
-        </RouterLink>
-        <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
-          to="/admin/product-brands"
-        >
-          <span class="leading-none">Marcas</span>
-        </RouterLink>
-        <a
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
-          href="#"
-        >
-          <span class="leading-none">Ítem 3</span>
-        </a>
-        <a
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
-          href="#"
-        >
-          <span class="leading-none">Ítem 4</span>
-        </a>
-        <a
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
-          href="#"
-        >
-          <span class="leading-none">Ítem 5</span>
-        </a>
-        <a
-          class="flex items-center flex-shrink-0 h-10 px-2 text-sm font-medium rounded hover:bg-ink-700"
-          href="#"
-        >
-          <span class="leading-none">Ítem 6</span>
-        </a>
-        <RouterLink
-          class="flex items-center flex-shrink-0 h-10 px-3 mt-auto text-sm font-medium bg-primary-500 rounded hover:bg-primary-400 text-black"
-          to="/admin/product/create"
+      <img src="/logo.png" alt="OV Suspensión" class="ml-3 h-7" />
+    </div>
+
+    <!-- Mobile overlay -->
+    <div
+      v-if="mobileOpen"
+      class="fixed inset-0 z-30 bg-black/50 md:hidden"
+      @click="mobileOpen = false"
+    />
+
+    <!-- Sidebar -->
+    <aside
+      class="fixed inset-y-0 left-0 z-40 flex w-64 flex-shrink-0 -translate-x-full flex-col border-r border-ink-700 bg-ink-900 transition-transform duration-200 md:static md:translate-x-0 md:transition-[width] md:duration-200"
+      :class="[mobileOpen ? 'translate-x-0' : '-translate-x-full', collapsed ? 'md:w-16' : 'md:w-64']"
+    >
+      <!-- Sidebar header -->
+      <div class="flex h-16 flex-shrink-0 items-center border-b border-ink-700 px-4">
+        <img v-if="!collapsed" src="/logo.png" alt="OV Suspensión" class="h-7 flex-shrink-0" />
+        <div v-else class="h-8 w-8 flex-shrink-0 overflow-hidden">
+          <img src="/logo.png" alt="OV Suspensión" class="h-8 w-auto max-w-none" />
+        </div>
+        <span class="sr-only">Panel de administración</span>
+
+        <!-- Desktop collapse toggle -->
+        <button
+          class="ml-auto hidden h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-ink-300 hover:bg-ink-800 hover:text-ink-100 md:flex"
+          :aria-label="collapsed ? 'Expandir menú' : 'Colapsar menú'"
+          @click="collapsed = !collapsed"
         >
           <svg
-            class="w-5 h-5"
+            class="h-4 w-4 transition-transform duration-200"
+            :class="{ 'rotate-180': collapsed }"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-            />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
-          <span class="ml-2 leading-none">Nuevo</span>
-        </RouterLink>
+        </button>
+
+        <!-- Mobile close -->
+        <button
+          class="ml-auto flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-ink-300 hover:bg-ink-800 hover:text-ink-100 md:hidden"
+          aria-label="Cerrar menú"
+          @click="mobileOpen = false"
+        >
+          <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-    </div>
-    <div class="flex flex-col flex-grow">
-      <div class="flex items-center flex-shrink-0 h-16 px-8 border-b border-ink-700">
-        <h1 class="text-lg font-medium">{{ username }}</h1>
-        <button
-          class="flex items-center justify-center h-10 px-4 ml-auto text-sm font-medium rounded hover:bg-ink-700"
+
+      <!-- Nav -->
+      <nav class="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
+        <RouterLink
+          v-for="item in navItems"
+          :key="item.label"
+          v-slot="{ isActive, isExactActive, navigate, href }"
+          :to="item.to"
+          custom
         >
-          Acción 1
-        </button>
-        <button
-          class="flex items-center justify-center h-10 px-4 ml-2 text-sm font-medium bg-ink-800 rounded hover:bg-ink-700"
-        >
-          Acción 2
-        </button>
-        <button class="relative ml-2 text-sm focus:outline-none group">
-          <div class="flex items-center justify-between w-10 h-10 rounded hover:bg-ink-700">
+          <a
+            :href="href"
+            :title="collapsed ? item.label : undefined"
+            class="flex h-10 flex-shrink-0 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors"
+            :class="[
+              (item.exact ? isExactActive : isActive)
+                ? 'bg-primary-500/10 text-primary-400'
+                : 'text-ink-300 hover:bg-ink-800 hover:text-ink-100',
+              collapsed && 'md:justify-center md:px-0',
+            ]"
+            @click="navigate(), (mobileOpen = false)"
+          >
             <svg
-              class="w-5 h-5 mx-auto"
+              class="h-5 w-5 flex-shrink-0"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="item.icon" />
+            </svg>
+            <span class="truncate leading-none" :class="collapsed && 'md:hidden'">{{ item.label }}</span>
+          </a>
+        </RouterLink>
+
+        <div class="mt-auto flex-shrink-0 border-t border-ink-700 pt-2" />
+
+        <RouterLink v-slot="{ navigate, href }" :to="{ name: 'home' }" custom>
+          <a
+            :href="href"
+            :title="collapsed ? 'Volver a la tienda' : undefined"
+            class="flex h-10 flex-shrink-0 items-center gap-3 rounded-lg px-3 text-sm font-medium text-ink-300 transition-colors hover:bg-ink-800 hover:text-ink-100"
+            :class="collapsed && 'md:justify-center md:px-0'"
+            @click="navigate(), (mobileOpen = false)"
+          >
+            <svg
+              class="h-5 w-5 flex-shrink-0"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
@@ -258,47 +121,143 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
               />
             </svg>
-          </div>
-          <div
-            class="absolute right-0 flex-col items-start hidden w-40 pb-1 bg-ink-800 border border-ink-700 shadow-lg group-focus:flex"
+            <span class="truncate leading-none" :class="collapsed && 'md:hidden'">Volver a la tienda</span>
+          </a>
+        </RouterLink>
+
+        <RouterLink
+          v-slot="{ navigate, href }"
+          to="/admin/product/create"
+          custom
+        >
+          <a
+            :href="href"
+            :title="collapsed ? 'Nuevo' : undefined"
+            class="flex h-10 flex-shrink-0 items-center gap-2 rounded-lg bg-primary-500 px-3 text-sm font-medium text-black transition-colors hover:bg-primary-400"
+            :class="collapsed && 'md:justify-center md:px-0'"
+            @click="navigate(), (mobileOpen = false)"
           >
-            <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 1</a>
-            <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 2</a>
-            <a class="w-full px-4 py-2 text-left hover:bg-ink-700" href="#">Elemento de menú 3</a>
+            <svg
+              class="h-5 w-5 flex-shrink-0"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            <span class="leading-none" :class="collapsed && 'md:hidden'">Nuevo</span>
+          </a>
+        </RouterLink>
+      </nav>
+
+      <!-- User area -->
+      <div class="flex-shrink-0 border-t border-ink-700 p-3">
+        <div class="flex items-center gap-3 px-1 py-1" :class="collapsed && 'md:justify-center md:px-0'">
+          <div
+            class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-ink-700 text-sm font-semibold text-primary-400"
+            :title="collapsed ? username : undefined"
+          >
+            {{ initials }}
           </div>
+          <div class="min-w-0 flex-1" :class="collapsed && 'md:hidden'">
+            <p class="truncate text-sm font-medium leading-none text-ink-100">{{ username }}</p>
+            <p class="mt-1 truncate text-xs leading-none text-ink-400">{{ user?.email }}</p>
+            <p
+              v-if="roleLabel"
+              class="mt-1.5 inline-block truncate rounded-full bg-ink-800 px-2 py-0.5 text-[11px] font-medium leading-none text-primary-400"
+            >
+              {{ roleLabel }}
+            </p>
+          </div>
+        </div>
+        <button
+          class="mt-2 flex h-10 w-full flex-shrink-0 items-center gap-3 rounded-lg px-3 text-sm font-medium text-ink-300 transition-colors hover:bg-ink-800 hover:text-ink-100"
+          :class="collapsed && 'md:justify-center md:px-0'"
+          :title="collapsed ? 'Cerrar sesión' : undefined"
+          @click="onLogout"
+        >
+          <svg
+            class="h-5 w-5 flex-shrink-0"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+            />
+          </svg>
+          <span class="leading-none" :class="collapsed && 'md:hidden'">Cerrar sesión</span>
         </button>
       </div>
-      <div class="flex-grow p-6 overflow-auto bg-ink-950">
-        <RouterView />
-      </div>
-    </div>
-    <!-- Component End  -->
-  </div>
+    </aside>
 
-  <a
-    class="fixed flex items-center justify-center h-8 pr-2 pl-1 bg-primary-600 rounded-full bottom-0 right-0 mr-4 mb-4 shadow-lg text-black hover:bg-primary-500"
-    href="https://twitter.com/lofiui"
-    target="_top"
-  >
-    <div class="flex items-center justify-center h-6 w-6 bg-primary-500 rounded-full">
-      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-        <g>
-          <path
-            d="M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.392.106-.803.162-1.227.162-.3 0-.593-.028-.877-.082.593 1.85 2.313 3.198 4.352 3.234-1.595 1.25-3.604 1.995-5.786 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z"
-          ></path>
-        </g>
-      </svg>
-    </div>
-    <span class="text-sm ml-1 leading-none">@lofiui</span>
-  </a>
+    <!-- Main content -->
+    <main class="flex-1 overflow-auto bg-ink-950 p-6 pt-20 md:pt-6">
+      <RouterView />
+    </main>
+  </div>
 </template>
 
 <script lang="ts" setup>
-import { useAuthStore } from '@/modules/auth/stores/auth.store'
+import { computed, ref } from 'vue'
+import { RouterLink, RouterView, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import { useLocalStorage } from '@vueuse/core'
+import { useAuthStore } from '@/modules/auth/stores/auth.store'
 
-const { username } = storeToRefs(useAuthStore())
+const router = useRouter()
+const authStore = useAuthStore()
+const { user, username } = storeToRefs(authStore)
+
+const collapsed = useLocalStorage('admin-sidebar-collapsed', false)
+const mobileOpen = ref(false)
+
+const initials = computed(() => {
+  const name = username.value?.trim()
+  if (!name) return '?'
+  const parts = name.split(/\s+/)
+  return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase() || '?'
+})
+
+const roleLabel = computed(() =>
+  (user.value?.roles ?? []).map((role) => role.charAt(0).toUpperCase() + role.slice(1)).join(', '),
+)
+
+const navItems = [
+  {
+    label: 'Panel',
+    to: { name: 'admin-dashboard' },
+    icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
+    exact: true,
+  },
+  {
+    label: 'Productos',
+    to: { name: 'admin-products' },
+    icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+  },
+  {
+    label: 'Categorías',
+    to: { name: 'admin-categories' },
+    icon: 'M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4',
+  },
+  {
+    label: 'Marcas',
+    to: { name: 'admin-product-brands' },
+    icon: 'M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z',
+  },
+]
+
+const onLogout = () => {
+  authStore.logout()
+  mobileOpen.value = false
+  router.push({ name: 'home' })
+}
 </script>

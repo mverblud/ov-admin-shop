@@ -4,10 +4,16 @@
       v-for="item in menuItems"
       :key="item.title"
       :to="item.to"
-      class="group flex flex-col rounded-lg border border-ink-700 bg-ink-900 p-6 transition-colors hover:border-primary-500 hover:bg-ink-800"
+      class="group flex flex-col rounded-lg border border-ink-700 bg-ink-900 p-6 transition-colors hover:bg-ink-800"
+      :class="item.accent ? 'hover:border-accent-500' : 'hover:border-primary-500'"
     >
       <div
-        class="flex h-12 w-12 items-center justify-center rounded-lg bg-ink-800 text-primary-400 group-hover:bg-primary-500 group-hover:text-black"
+        class="flex h-12 w-12 items-center justify-center rounded-lg bg-ink-800 transition-colors"
+        :class="
+          item.accent
+            ? 'text-accent-400 group-hover:bg-accent-500 group-hover:text-black'
+            : 'text-primary-400 group-hover:bg-primary-500 group-hover:text-black'
+        "
       >
         <svg
           class="h-6 w-6"
@@ -44,6 +50,13 @@ const menuItems = [
     description: 'Administrá las marcas de productos',
     to: { name: 'admin-product-brands' },
     icon: 'M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z',
+  },
+  {
+    title: 'Volver a la tienda',
+    description: 'Ir al sitio público de la tienda',
+    to: { name: 'home' },
+    icon: 'M10 19l-7-7m0 0l7-7m-7 7h18',
+    accent: true,
   },
 ]
 </script>
