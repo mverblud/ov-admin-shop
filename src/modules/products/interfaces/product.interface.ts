@@ -6,6 +6,17 @@ export interface ResponseProduct {
   products: Product[]
 }
 
+export interface ProductSearchFilters {
+  term?: string
+  categoryId?: number
+  productBrandId?: number
+  position?: string
+  side?: string
+  year?: number
+  active?: boolean
+  webEnabled?: boolean
+}
+
 export interface Product {
   id: number
   code: string
