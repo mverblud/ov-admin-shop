@@ -1,17 +1,17 @@
 <template>
   <!-- Title -->
-  <div class="pt-32 bg-white">
-    <h1 class="text-center text-2xl font-bold text-gray-800">All Products</h1>
+  <div class="pt-32 bg-ink-800">
+    <h1 class="text-center text-2xl font-bold text-white">Todos los productos</h1>
   </div>
 
   <!-- Tab Menu -->
   <div
-    class="flex flex-wrap items-center overflow-x-auto overflow-y-hidden py-10 justify-center bg-white text-gray-800"
+    class="flex flex-wrap items-center overflow-x-auto overflow-y-hidden py-10 justify-center bg-ink-800 text-ink-200"
   >
     <a
       rel="noopener noreferrer"
       href="#"
-      class="flex items-center flex-shrink-0 px-5 py-3 space-x-2text-gray-600"
+      class="flex items-center flex-shrink-0 px-5 py-3 space-x-2 text-ink-300"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -30,7 +30,7 @@
     <a
       rel="noopener noreferrer"
       href="#"
-      class="flex items-center flex-shrink-0 px-5 py-3 space-x-2 rounded-t-lg text-gray-900"
+      class="flex items-center flex-shrink-0 px-5 py-3 space-x-2 rounded-t-lg text-primary-400"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -50,7 +50,7 @@
     <a
       rel="noopener noreferrer"
       href="#"
-      class="flex items-center flex-shrink-0 px-5 py-3 space-x-2 text-gray-600"
+      class="flex items-center flex-shrink-0 px-5 py-3 space-x-2 text-ink-300"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -71,7 +71,7 @@
     <a
       rel="noopener noreferrer"
       href="#"
-      class="flex items-center flex-shrink-0 px-5 py-3 space-x-2 text-gray-600"
+      class="flex items-center flex-shrink-0 px-5 py-3 space-x-2 text-ink-300"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -90,7 +90,7 @@
     </a>
   </div>
 
-  <div v-if="!products" class="text-center h-[500px]">
+  <div v-if="!products" class="text-center h-[500px] bg-ink-950 text-ink-200">
     <h1 class="text-xl">Cargando productos</h1>
     <p>Espere por favor</p>
   </div>

@@ -1,12 +1,15 @@
 <template>
-  <div class="bg-white px-5 py-2 rounded">
-    <h1 class="text-3xl">
-      Producto: <small class="text-blue-500">{{ code }}</small>
+  <div class="bg-ink-800 px-5 py-2 rounded text-ink-100">
+    <h1 class="text-3xl text-white">
+      Producto: <small class="text-primary-400">{{ code }}</small>
     </h1>
-    <hr class="my-4" />
+    <hr class="my-4 border-ink-700" />
   </div>
 
-  <form @submit.prevent="onSubmit" class="grid grid-cols-1 sm:grid-cols-2 bg-white px-5 gap-5">
+  <form
+    @submit.prevent="onSubmit"
+    class="grid grid-cols-1 sm:grid-cols-2 bg-ink-800 px-5 gap-5 text-ink-100"
+  >
     <div class="first-col">
       <!-- Primera parte del formulario -->
       <div class="mb-4">
@@ -105,7 +108,7 @@
     <div class="first-col">
       <label for="stock" class="form-label">Imágenes</label>
       <!-- Row with scrollable horizontal -->
-      <div class="flex p-2 overflow-x-auto space-x-8 w-full h-[265px] bg-gray-200 rounded">
+      <div class="flex p-2 overflow-x-auto space-x-8 w-full h-[265px] bg-ink-900 rounded">
         <div v-for="image in images" :key="image.key" class="flex-shrink-0">
           <img :src="image.value.url" :alt="code" class="w-[250px] h-[250px] rounded" />
         </div>
@@ -133,7 +136,7 @@
         <button
           :disabled="isPending"
           type="submit"
-          class="disabled:bg-gray-200 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+          class="disabled:bg-ink-700 disabled:text-ink-400 bg-primary-500 hover:bg-primary-400 text-black font-bold py-2 px-4 rounded"
         >
           Guardar
         </button>
@@ -143,12 +146,3 @@
 </template>
 
 <script src="./ProductView.ts" lang="ts"></script>
-
-<style scoped lang="postcss">
-.form-label {
-  @apply block text-gray-700 text-sm font-bold mb-2;
-}
-.form-control {
-  @apply shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none;
-}
-</style>

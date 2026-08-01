@@ -1,7 +1,7 @@
 import { ovApi } from '@/api/ovApi'
 import type { ResponseProduct } from '@/modules/products/interfaces/product.interface'
 
-export const getProductsAdminAction = async (page: number = 1, limit: number = 20) => {
+export const getProductsAdminAction = async (page: number = 1, limit: number = 50) => {
   try {
     const { data } = await ovApi.get<ResponseProduct>(`/products/?page=${page}&limit=${limit}`)
     return data.products

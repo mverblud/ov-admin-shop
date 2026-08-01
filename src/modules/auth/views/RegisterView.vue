@@ -1,54 +1,42 @@
 <template>
-  <h1 class="text-2xl font-semibold mb-4">Register</h1>
+  <h1 class="text-2xl font-semibold mb-4 text-white">Registrarse</h1>
   <form action="#" method="POST">
     <!-- Username Input -->
     <div class="mb-4">
-      <label for="name" class="block text-gray-600">Name</label>
-      <input
-        type="text"
-        id="name"
-        name="name"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
-        autocomplete="off"
-      />
+      <label for="name" class="block text-ink-200">Nombre</label>
+      <input type="text" id="name" name="name" class="form-control" autocomplete="off" />
     </div>
 
     <!-- Username Input -->
     <div class="mb-4">
-      <label for="username" class="block text-gray-600">Username</label>
-      <input
-        type="text"
-        id="username"
-        name="username"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
-        autocomplete="off"
-      />
+      <label for="username" class="block text-ink-200">Usuario</label>
+      <input type="text" id="username" name="username" class="form-control" autocomplete="off" />
     </div>
     <!-- Password Input -->
     <div class="mb-4">
-      <label for="password" class="block text-gray-600">Password</label>
+      <label for="password" class="block text-ink-200">Contraseña</label>
       <input
         type="password"
         id="password"
         name="password"
-        class="w-full border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:border-primary-500"
+        class="form-control"
         autocomplete="off"
       />
     </div>
     <!-- Forgot Password Link -->
-    <div class="mb-6 text-primary-600">
-      <a href="#" class="hover:underline">Forgot Password?</a>
+    <div class="mb-6 text-primary-400">
+      <a href="#" class="hover:underline">¿Olvidaste tu contraseña?</a>
     </div>
     <!-- Login Button -->
     <button
       type="submit"
-      class="bg-primary-500 hover:bg-primary-600 text-gray-900 font-semibold rounded-md py-2 px-4 w-full"
+      class="bg-primary-500 hover:bg-primary-400 text-black font-semibold rounded-md py-2 px-4 w-full"
     >
-      Login
+      Iniciar sesión
     </button>
   </form>
   <!-- Sign up  Link -->
-  <div class="mt-6 text-primary-600 text-center">
-    <RouterLink :to="{ name: 'login' }" class="hover:underline">Login Here</RouterLink>
+  <div class="mt-6 text-primary-400 text-center">
+    <RouterLink :to="{ name: 'login' }" class="hover:underline">Iniciar sesión aquí</RouterLink>
   </div>
 </template>
