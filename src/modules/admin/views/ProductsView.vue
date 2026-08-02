@@ -117,12 +117,6 @@
               </th>
               <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Aplicación</th>
 
-              <th class="hidden w-28 text-left py-3 px-4 uppercase font-semibold text-sm md:table-cell">
-                Stock
-              </th>
-              <th class="hidden text-left py-3 px-4 uppercase font-semibold text-sm md:table-cell">
-                Ubicación
-              </th>
               <th class="hidden w-16 whitespace-nowrap text-left py-3 px-4 uppercase font-semibold text-sm sm:table-cell md:w-auto">
                 <span class="md:hidden">Hab.</span>
                 <span class="hidden md:inline">Habilitado</span>
@@ -165,12 +159,6 @@
                 {{ product.application }}
               </td>
 
-              <td class="hidden text-left py-3 px-4 md:table-cell">
-                <span class="bg-primary-500/20 text-primary-400 py-1 px-3 rounded-full text-xs">{{
-                  product.stock
-                }}</span>
-              </td>
-              <td class="hidden text-left py-3 px-4 md:table-cell">{{ product.ubication }}</td>
               <td class="hidden whitespace-nowrap text-left py-3 px-4 sm:table-cell">
                 <span
                   class="rounded-full py-1 px-3 text-xs"
@@ -191,7 +179,7 @@
           </tbody>
         </table>
       </div>
-      <ButtonPagination :page="page" :hasMoreData="page >= (response?.totalPages ?? 1)" />
+      <ButtonPagination :page="page" :hasMoreData="isLastPage" />
     </div>
   </div>
 </template>
@@ -241,6 +229,13 @@ const { data: response } = useQuery({
 })
 
 const products = computed(() => response.value?.products ?? [])
+
+const isLastPage = computed(() => {
+  const totalPages = response.value?.totalPages
+  if (totalPages && totalPages > 0) return page.value >= totalPages
+  // Fallback: si el backend no devuelve totalPages, inferir por cantidad recibida
+  return products.value.length < LIMIT
+})
 
 watchEffect(() => {
   queryClient.prefetchQuery({
