@@ -91,8 +91,26 @@ export default defineComponent({
       return { ...p, dimensions: JSON.stringify(dimensions) };
     };
 
+    const parseDimensions = (value: unknown) => {
+      if (value == null || value === '') return null;
+      if (typeof value !== 'string') return value;
+      try {
+        return JSON.parse(value);
+      } catch {
+        toast.error('Dimensiones inválidas: debe ser un JSON válido');
+        throw new Error('Invalid dimensions JSON');
+      }
+    };
+
     const onSubmit = handleSubmit((values) => {
-      mutate(values);
+      let dimensions;
+      try {
+        dimensions = parseDimensions(values.dimensions);
+      } catch {
+        return;
+      }
+
+      mutate({ ...values, dimensions });
     });
 
     const formatMoney = (value: unknown) => {
