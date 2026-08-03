@@ -75,6 +75,7 @@ export default defineComponent({
     const [webEnabled, webEnabledAttrs] = defineField('webEnabled');
     const [application, applicationAttrs] = defineField('application');
     const [description, descriptionAttrs] = defineField('description');
+    const [dimensions, dimensionsAttrs] = defineField('dimensions');
     const [ubication, ubicationAttrs] = defineField('ubication');
     const [categoryId, categoryIdAttrs] = defineField('category.id');
     const [productBrandId, productBrandIdAttrs] = defineField('productBrand.id');
@@ -83,9 +84,33 @@ export default defineComponent({
     const { fields: images } = useFieldArray<Image>('images')
     const imageFiles = ref<File[]>([]);
 
+    const withStringDimensions = <T extends { dimensions?: unknown }>(p?: T | null) => {
+      if (!p) return undefined;
+      const { dimensions } = p;
+      if (dimensions == null || typeof dimensions === 'string') return p;
+      return { ...p, dimensions: JSON.stringify(dimensions) };
+    };
+
     const onSubmit = handleSubmit((values) => {
       mutate(values);
     });
+
+    const formatMoney = (value: unknown) => {
+      if (value === null || value === undefined || value === '') return '—';
+      const num = Number(value);
+      if (Number.isNaN(num)) return String(value);
+      return new Intl.NumberFormat('es-AR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(num);
+    };
+
+    const formatPercent = (value: unknown) => {
+      if (value === null || value === undefined || value === '') return '—';
+      const num = Number(value);
+      if (Number.isNaN(num)) return String(value);
+      return `${num}%`;
+    };
 
     const onFileChanged = (event: Event) => {
       const fileInput = event.target as HTMLInputElement;
@@ -110,7 +135,7 @@ export default defineComponent({
       if (!product) return
 
       resetForm({
-        values: product.value
+        values: withStringDimensions(product.value)
       });
 
     }, {
@@ -125,7 +150,7 @@ export default defineComponent({
       router.replace(`/admin/product/${updatedProduct.value!.id}`);
 
       resetForm({
-        values: updatedProduct.value
+        values: withStringDimensions(updatedProduct.value)
       });
 
     });
@@ -156,6 +181,8 @@ export default defineComponent({
       applicationAttrs,
       description,
       descriptionAttrs,
+      dimensions,
+      dimensionsAttrs,
       ubication,
       ubicationAttrs,
       categoryId,
@@ -166,6 +193,8 @@ export default defineComponent({
       // priceAttrs,
       images,
       imageFiles,
+      formatMoney,
+      formatPercent,
       // Getters
       categories,
       productBrands,
