@@ -1,10 +1,15 @@
 <template>
   <nav class="fixed top-0 left-0 z-20 w-full border-b border-ink-700 bg-ink-800 py-2.5 px-6 sm:px-4">
     <div class="container mx-auto flex max-w-6xl flex-wrap items-center justify-between">
-      <a href="#" class="flex items-center">
+      <RouterLink :to="{ name: 'home' }" class="flex items-center">
         <img src="/logo.png" alt="OV Suspensión" class="h-9" />
-      </a>
+      </RouterLink>
       <div class="mt-2 sm:mt-0 sm:flex md:order-2">
+        <!-- Search Box (desktop) -->
+        <div class="relative mr-3 hidden w-56 md:block">
+          <SearchIcon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
+          <input type="text" class="form-control pl-9" placeholder="Buscar..." aria-label="Buscar" />
+        </div>
         <template v-if="!authStore.isAuthenticated">
           <!-- Login Button -->
           <RouterLink
@@ -75,11 +80,12 @@
           class="mt-4 flex flex-col rounded-lg border border-ink-700 bg-ink-800 p-4 md:mt-0 md:flex-row md:space-x-8 md:border-0 md:bg-transparent md:text-sm md:font-medium"
         >
           <li>
-            <a
-              href="#"
+            <RouterLink
+              :to="{ name: 'home' }"
               class="block rounded bg-primary-500 py-2 pl-3 pr-4 text-black md:bg-transparent md:p-0 md:text-primary-400"
               aria-current="page"
-              >Inicio</a
+              @click="isMenuOpen = false"
+              >Inicio</RouterLink
             >
           </li>
           <li>
@@ -102,6 +108,13 @@
               class="block rounded py-2 pl-3 pr-4 text-ink-200 hover:bg-ink-700 md:p-0 md:hover:bg-transparent md:hover:text-primary-400"
               >Contacto</a
             >
+          </li>
+          <li class="md:hidden">
+            <!-- Search Box (mobile) -->
+            <div class="relative py-2 pl-3 pr-4">
+              <SearchIcon class="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-ink-400" />
+              <input type="text" class="form-control w-full pl-9" placeholder="Buscar..." aria-label="Buscar" />
+            </div>
           </li>
           <template v-if="!authStore.isAuthenticated">
             <li class="md:hidden">
@@ -149,6 +162,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
+import SearchIcon from '@/icons/SearchIcon.vue'
 
 const authStore = useAuthStore()
 const isMenuOpen = ref(false)

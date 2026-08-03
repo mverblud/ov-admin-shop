@@ -16,6 +16,12 @@ const router = createRouter({
           name: 'home',
           component: () => import('@/modules/shop/views/HomeView.vue'),
         },
+        {
+          path: 'product/:id',
+          name: 'product-detail',
+          props: true,
+          component: () => import('@/modules/shop/views/ProductDetailView.vue'),
+        },
       ],
     },
     authRoutes,

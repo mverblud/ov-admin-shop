@@ -1,11 +1,11 @@
 <template>
   <!-- Title -->
-  <div class="pt-32 bg-ink-800">
-    <h1 class="text-center text-2xl font-bold text-white">Todos los productos</h1>
+  <div class="pt-32 pb-6 bg-ink-800 border-b border-ink-700">
+    <h1 class="text-center text-2xl font-bold text-white m">Todos los productos</h1>
   </div>
 
   <!-- Tab Menu -->
-  <div
+  <!-- <div
     class="flex flex-wrap items-center overflow-x-auto overflow-y-hidden py-10 justify-center bg-ink-800 text-ink-200"
   >
     <a
@@ -88,7 +88,7 @@
       </svg>
       <span>Consectetur</span>
     </a>
-  </div>
+  </div> -->
 
   <div v-if="!products" class="text-center h-[500px] bg-ink-950 text-ink-200">
     <h1 class="text-xl">Cargando productos</h1>

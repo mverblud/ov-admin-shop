@@ -193,25 +193,39 @@ import { getCategoriesAction } from '@/modules/categories/actions'
 import { getProductBrandsAction } from '@/modules/product-brands/actions'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref, watchEffect } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { usePagination } from '@/modules/common/composables/usePagination'
 
 const LIMIT = 25
 
 const queryClient = useQueryClient()
 const router = useRouter()
+const route = useRoute()
 const { page } = usePagination()
 
-// Filter draft state, bound to the form inputs
-const term = ref<string>('')
-const categoryId = ref<number | undefined>(undefined)
-const productBrandId = ref<number | undefined>(undefined)
-const position = ref<string | undefined>(undefined)
-const active = ref<boolean>(true)
-const webEnabled = ref<boolean>(true)
+// Filter draft state, bound to the form inputs, initialized from the URL query so it
+// survives navigating away (e.g. into a product detail) and back
+const term = ref<string>((route.query.term as string) || '')
+const categoryId = ref<number | undefined>(
+  route.query.categoryId ? Number(route.query.categoryId) : undefined,
+)
+const productBrandId = ref<number | undefined>(
+  route.query.productBrandId ? Number(route.query.productBrandId) : undefined,
+)
+const position = ref<string | undefined>((route.query.position as string) || undefined)
+const active = ref<boolean>(route.query.active !== 'false')
+const webEnabled = ref<boolean>(route.query.webEnabled !== 'false')
 
-// Filters actually applied to the query
-const appliedFilters = ref<ProductSearchFilters>({ active: true, webEnabled: true })
+// Filters actually applied to the query, derived from the URL so the query string is the
+// single source of truth (mirrors how `page` already works via usePagination)
+const appliedFilters = computed<ProductSearchFilters>(() => ({
+  term: (route.query.term as string) || undefined,
+  categoryId: route.query.categoryId ? Number(route.query.categoryId) : undefined,
+  productBrandId: route.query.productBrandId ? Number(route.query.productBrandId) : undefined,
+  position: (route.query.position as string) || undefined,
+  active: route.query.active === 'false' ? undefined : true,
+  webEnabled: route.query.webEnabled === 'false' ? undefined : true,
+}))
 
 const { data: categories } = useQuery({
   queryKey: ['admin-categories'],
@@ -245,15 +259,17 @@ watchEffect(() => {
 })
 
 const handleSearch = () => {
-  appliedFilters.value = {
-    term: term.value || undefined,
-    categoryId: categoryId.value || undefined,
-    productBrandId: productBrandId.value || undefined,
-    position: position.value || undefined,
-    active: active.value || undefined,
-    webEnabled: webEnabled.value || undefined,
-  }
-  router.push({ query: { page: 1 } })
+  router.push({
+    query: {
+      page: 1,
+      ...(term.value ? { term: term.value } : {}),
+      ...(categoryId.value ? { categoryId: categoryId.value } : {}),
+      ...(productBrandId.value ? { productBrandId: productBrandId.value } : {}),
+      ...(position.value ? { position: position.value } : {}),
+      active: String(active.value),
+      webEnabled: String(webEnabled.value),
+    },
+  })
 }
 
 const handleClear = () => {
@@ -263,7 +279,6 @@ const handleClear = () => {
   position.value = undefined
   active.value = true
   webEnabled.value = true
-  appliedFilters.value = { active: true, webEnabled: true }
   router.push({ query: { page: 1 } })
 }
 </script>

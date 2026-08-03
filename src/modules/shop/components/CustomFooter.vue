@@ -7,7 +7,7 @@
         <div
           class="flex flex-col self-center text-sm text-center md:block lg:col-start-1 md:space-x-6"
         >
-          <span>Copyright © {{ new Date().getFullYear() }} por el equipo verblud </span>
+          <span>Copyright © {{ new Date().getFullYear() }} por OV Solutions</span>
           <a rel="noopener noreferrer" href="#">
             <span>Política de privacidad</span>
           </a>
