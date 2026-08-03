@@ -5,6 +5,11 @@
         <img src="/logo.png" alt="OV Suspensión" class="h-9" />
       </RouterLink>
       <div class="mt-2 sm:mt-0 sm:flex md:order-2">
+        <!-- Search Box (desktop) -->
+        <div class="relative mr-3 hidden w-56 md:block">
+          <SearchIcon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
+          <input type="text" class="form-control pl-9" placeholder="Buscar..." aria-label="Buscar" />
+        </div>
         <template v-if="!authStore.isAuthenticated">
           <!-- Login Button -->
           <RouterLink
@@ -104,6 +109,13 @@
               >Contacto</a
             >
           </li>
+          <li class="md:hidden">
+            <!-- Search Box (mobile) -->
+            <div class="relative py-2 pl-3 pr-4">
+              <SearchIcon class="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-ink-400" />
+              <input type="text" class="form-control w-full pl-9" placeholder="Buscar..." aria-label="Buscar" />
+            </div>
+          </li>
           <template v-if="!authStore.isAuthenticated">
             <li class="md:hidden">
               <RouterLink
@@ -150,6 +162,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { useAuthStore } from '@/modules/auth/stores/auth.store'
+import SearchIcon from '@/icons/SearchIcon.vue'
 
 const authStore = useAuthStore()
 const isMenuOpen = ref(false)
