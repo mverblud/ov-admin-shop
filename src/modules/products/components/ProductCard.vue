@@ -9,11 +9,19 @@
     </a>
 
     <div class="flex flex-1 flex-col gap-2 p-4">
-      <span
-        class="w-fit rounded-md border border-ink-700 bg-ink-900 px-2 py-0.5 font-mono text-xs tracking-wide text-primary-400"
-      >
-        {{ product.code }}
-      </span>
+      <div class="flex flex-wrap gap-1.5">
+        <span
+          class="rounded-full border border-ink-700 bg-ink-900 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-yellow-400"
+        >
+          {{ product.category.name }}
+        </span>
+        <span
+          v-if="product.productBrand?.name"
+          class="rounded-full border border-ink-700 bg-ink-900 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-yellow-400"
+        >
+          {{ product.productBrand.name }}
+        </span>
+      </div>
 
       <a href="#">
         <h2 class="line-clamp-2 text-sm font-semibold leading-snug text-white">
@@ -21,37 +29,12 @@
         </h2>
       </a>
 
-      <div class="flex flex-wrap gap-1.5">
-        <span
-          v-if="product.productBrand?.name"
-          class="rounded-full border border-ink-700 bg-ink-900 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-300"
-        >
-          {{ product.productBrand.name }}
-        </span>
-        <span
-          class="rounded-full border border-ink-700 bg-ink-900 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-300"
-        >
-          {{ product.category.name }}
-        </span>
-      </div>
-
-      <div class="mt-auto flex items-center justify-between pt-2">
-        <p class="text-lg font-bold text-primary-400">
-          ${{ product.supplier?.suggestedPrice ?? 0 }}
-        </p>
-
-        <span
-          class="rounded-full px-2 py-1 text-xs font-medium"
-          :class="
-            inStock ? 'bg-emerald-500/15 text-emerald-400' : 'bg-red-500/15 text-red-400'
-          "
-        >
-          {{ inStock ? 'En stock' : 'Sin stock' }}
-        </span>
+      <div class="mt-auto pt-2">
+        <p class="text-lg font-bold text-primary-400">${{ formattedPrice }}</p>
       </div>
 
       <button
-        class="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary-500 py-2 text-sm font-medium text-black duration-100 hover:bg-primary-400"
+        class="mt-1 flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary-500 py-2 text-sm font-medium text-white duration-100 hover:bg-primary-400"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -87,5 +70,10 @@ const imageSrc = computed(
   () => props.product.images?.[0]?.url || props.product.supplier?.imageUrl || '',
 )
 
-const inStock = computed(() => props.product.stock > 0)
+const formattedPrice = computed(() =>
+  new Intl.NumberFormat('es-AR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(props.product.supplier?.suggestedPrice ?? 0),
+)
 </script>
