@@ -33,7 +33,7 @@ export interface Product {
   ubication?: string | null
   description?: string
   application: string
-  dimensions?: object
+  dimensions?: string
 }
 
 export interface Application {
@@ -81,7 +81,26 @@ export interface Image {
 }
 
 export interface Supplier {
+  id: number
+  productId: number
+  supplierId: number
+  currency: string
+  stockSupplier: boolean
+  active: boolean
+  createdAt: string
+  updatedAt: string
+  supplierName: string
+  supplierProductCode: string
+  application: string
+  brand: string
+  section: string
+  priceList: number
+  iva: number
+  discount: number
+  netCost: number
+  ivaAmount: number
+  costWithIva: number
+  margin: number
   suggestedPrice: number
   imageUrl: string
-  stockSupplier: boolean
 }

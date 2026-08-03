@@ -66,6 +66,11 @@
         />
       </div>
 
+      <div class="mb-4">
+        <label for="dimensions" class="form-label">Dimensiones</label>
+        <CustomTextArea v-model="dimensions" v-bind="dimensionsAttrs" :error="errors.dimensions" />
+      </div>
+
       <!-- <div class="mb-4">
         <label for="price" class="form-label">Precio</label>
         <CustomInput v-model.number="price" v-bind="priceAttrs" :error="errors.price" />
@@ -108,13 +113,13 @@
     <div class="first-col">
       <label for="stock" class="form-label">Imágenes</label>
       <!-- Row with scrollable horizontal -->
-      <div class="flex p-2 overflow-x-auto space-x-8 w-full h-[265px] bg-ink-900 rounded">
+      <div class="flex p-2 overflow-x-auto space-x-8 w-full h-[340px] bg-ink-900 rounded">
         <div v-for="image in images" :key="image.key" class="flex-shrink-0">
-          <img :src="image.value.url" :alt="code" class="w-[250px] h-[250px] rounded" />
+          <img :src="image.value.url" :alt="code" class="w-[320px] h-[320px] rounded" />
         </div>
 
         <div v-for="imageFile in imageFiles" :key="imageFile.name" class="flex-shrink-0">
-          <img :src="temporalImageUrl(imageFile)" :alt="code" class="w-[250px] h-[250px] rounded" />
+          <img :src="temporalImageUrl(imageFile)" :alt="code" class="w-[320px] h-[320px] rounded" />
         </div>
       </div>
       <!-- Upload image -->
@@ -143,6 +148,143 @@
       </div>
     </div>
   </form>
+
+  <!-- Información de solo lectura -->
+  <div class="bg-ink-800 px-5 py-4 rounded text-ink-100 mt-5 space-y-6">
+    <!-- Aplicaciones -->
+    <div v-if="product?.applications?.length" class="rounded-xl border border-ink-700 bg-ink-900/60 p-4">
+      <h2 class="text-lg text-white mb-3">Aplicaciones</h2>
+      <div class="shadow overflow-x-auto rounded border-b border-ink-700">
+        <table class="w-full text-sm bg-ink-800">
+          <thead class="bg-ink-700 text-white">
+            <tr>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Marca</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Modelo</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Año original</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Año desde</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Año hasta</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Posición</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Lado</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Estructura</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Descripción</th>
+            </tr>
+          </thead>
+          <tbody class="text-ink-200">
+            <tr
+              v-for="(app, index) in product.applications"
+              :key="app.id"
+              :class="index % 2 === 0 ? 'bg-ink-900' : ''"
+            >
+              <td class="py-2 px-4">{{ app.manufacturerName || '—' }}</td>
+              <td class="py-2 px-4">{{ app.modelName || '—' }}</td>
+              <td class="py-2 px-4">{{ app.yearOriginal || '—' }}</td>
+              <td class="py-2 px-4">{{ app.yearFrom ?? '—' }}</td>
+              <td class="py-2 px-4">{{ app.yearTo ?? '—' }}</td>
+              <td class="py-2 px-4">{{ app.position || '—' }}</td>
+              <td class="py-2 px-4">{{ app.side || '—' }}</td>
+              <td class="py-2 px-4">{{ app.mountingType || '—' }}</td>
+              <td class="py-2 px-4">{{ app.description || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Proveedores -->
+    <div
+      v-if="product?.suppliers?.length"
+      class="rounded-xl border border-ink-700 bg-ink-900/60 p-4"
+    >
+      <h2 class="text-lg text-white mb-3">Proveedores</h2>
+      <div class="shadow overflow-x-auto rounded border-b border-ink-700">
+        <table class="w-full text-sm bg-ink-800">
+          <thead class="bg-ink-700 text-white">
+            <tr>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Imagen</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Nombre</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Código de producto</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Aplicación</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Marca</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Sección</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Lista de precios</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">IVA</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Descuento</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Costo neto</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Monto IVA</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Costo con IVA</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Margen</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm text-primary-400">Precio sugerido</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Stock</th>
+            </tr>
+          </thead>
+          <tbody class="text-ink-200">
+            <tr
+              v-for="(supplier, index) in product.suppliers"
+              :key="index"
+              :class="index % 2 === 0 ? 'bg-ink-900' : ''"
+            >
+              <td class="py-2 px-4">
+                <img
+                  v-if="supplier.imageUrl"
+                  :src="supplier.imageUrl"
+                  alt="Proveedor"
+                  class="w-10 h-10 rounded object-cover"
+                />
+                <span v-else>—</span>
+              </td>
+              <td class="py-2 px-4">{{ supplier.supplierName || '—' }}</td>
+              <td class="py-2 px-4">{{ supplier.supplierProductCode || '—' }}</td>
+              <td class="py-2 px-4">{{ supplier.application || '—' }}</td>
+              <td class="py-2 px-4">{{ supplier.brand || '—' }}</td>
+              <td class="py-2 px-4">{{ supplier.section || '—' }}</td>
+              <td class="py-2 px-4">{{ formatMoney(supplier.priceList) }}</td>
+              <td class="py-2 px-4">{{ formatPercent(supplier.iva) }}</td>
+              <td class="py-2 px-4">{{ formatPercent(supplier.discount) }}</td>
+              <td class="py-2 px-4">{{ formatMoney(supplier.netCost) }}</td>
+              <td class="py-2 px-4">{{ formatMoney(supplier.ivaAmount) }}</td>
+              <td class="py-2 px-4">{{ formatMoney(supplier.costWithIva) }}</td>
+              <td class="py-2 px-4">{{ formatPercent(supplier.margin) }}</td>
+              <td class="py-2 px-4 font-bold text-primary-400">{{ formatMoney(supplier.suggestedPrice) }}</td>
+              <td class="py-2 px-4 font-semibold" :class="supplier.stockSupplier ? 'text-green-500' : 'text-red-500'">
+                {{ supplier.stockSupplier ? 'Sí' : 'No' }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Equivalencias -->
+    <div v-if="product?.crossReferences?.length" class="rounded-xl border border-ink-700 bg-ink-900/60 p-4">
+      <h2 class="text-lg text-white mb-3">Equivalencias</h2>
+      <div class="shadow overflow-x-auto rounded border-b border-ink-700">
+        <table class="w-full text-sm bg-ink-800">
+          <thead class="bg-ink-700 text-white">
+            <tr>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Marca</th>
+              <th class="text-left py-3 px-4 uppercase font-semibold text-sm">Código</th>
+            </tr>
+          </thead>
+          <tbody class="text-ink-200">
+            <tr
+              v-for="(crossRef, index) in product.crossReferences"
+              :key="crossRef.id"
+              :class="index % 2 === 0 ? 'bg-ink-900' : ''"
+            >
+              <td class="py-2 px-4">{{ crossRef.brandName || '—' }}</td>
+              <td class="py-2 px-4">
+                <span
+                  class="w-fit rounded-md border border-ink-700 bg-ink-900 px-2 py-0.5 font-mono text-xs tracking-wide text-primary-400"
+                >
+                  {{ crossRef.code }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script src="./ProductView.ts" lang="ts"></script>
