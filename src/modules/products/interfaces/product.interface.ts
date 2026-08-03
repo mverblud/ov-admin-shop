@@ -33,7 +33,7 @@ export interface Product {
   ubication?: string | null
   description?: string
   application: string
-  dimensions?: string
+  dimensions?: Record<string, string | number> | null
 }
 
 export interface Application {

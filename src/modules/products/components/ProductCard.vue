@@ -2,11 +2,11 @@
   <article
     class="flex flex-col overflow-hidden rounded-xl bg-ink-800 shadow-lg ring-1 ring-ink-700 duration-300 hover:-translate-y-1 hover:shadow-xl"
   >
-    <a href="#" class="block">
+    <RouterLink :to="{ name: 'product-detail', params: { id: product.id } }" class="block">
       <div class="flex h-[210px] items-center justify-center bg-white">
         <img :src="imageSrc" :alt="product.code" class="h-full w-full object-contain p-4" />
       </div>
-    </a>
+    </RouterLink>
 
     <div class="flex flex-1 flex-col gap-2 p-4">
       <div class="flex flex-wrap gap-1.5">
@@ -23,11 +23,11 @@
         </span>
       </div>
 
-      <a href="#">
+      <RouterLink :to="{ name: 'product-detail', params: { id: product.id } }">
         <h2 class="line-clamp-2 text-sm font-semibold leading-snug text-white">
           {{ product.application }}
         </h2>
-      </a>
+      </RouterLink>
 
       <div class="mt-auto pt-2">
         <p class="text-lg font-bold text-primary-400">${{ formattedPrice }}</p>

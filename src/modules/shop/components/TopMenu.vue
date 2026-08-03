@@ -1,9 +1,9 @@
 <template>
   <nav class="fixed top-0 left-0 z-20 w-full border-b border-ink-700 bg-ink-800 py-2.5 px-6 sm:px-4">
     <div class="container mx-auto flex max-w-6xl flex-wrap items-center justify-between">
-      <a href="#" class="flex items-center">
+      <RouterLink :to="{ name: 'home' }" class="flex items-center">
         <img src="/logo.png" alt="OV Suspensión" class="h-9" />
-      </a>
+      </RouterLink>
       <div class="mt-2 sm:mt-0 sm:flex md:order-2">
         <template v-if="!authStore.isAuthenticated">
           <!-- Login Button -->
@@ -75,11 +75,12 @@
           class="mt-4 flex flex-col rounded-lg border border-ink-700 bg-ink-800 p-4 md:mt-0 md:flex-row md:space-x-8 md:border-0 md:bg-transparent md:text-sm md:font-medium"
         >
           <li>
-            <a
-              href="#"
+            <RouterLink
+              :to="{ name: 'home' }"
               class="block rounded bg-primary-500 py-2 pl-3 pr-4 text-black md:bg-transparent md:p-0 md:text-primary-400"
               aria-current="page"
-              >Inicio</a
+              @click="isMenuOpen = false"
+              >Inicio</RouterLink
             >
           </li>
           <li>
