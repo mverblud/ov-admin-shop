@@ -9,7 +9,7 @@
 </template>
 
 <script lang="ts" setup>
-import { getProductById } from '@/modules/products/actions'
+import { getStoreProductById } from '@/modules/products/actions'
 import ProductDetail from '@/modules/products/components/ProductDetail.vue'
 import { useQuery } from '@tanstack/vue-query'
 
@@ -21,6 +21,6 @@ const props = defineProps<Props>()
 
 const { data: product } = useQuery({
   queryKey: ['product', props.id],
-  queryFn: () => getProductById(props.id),
+  queryFn: () => getStoreProductById(props.id),
 })
 </script>
